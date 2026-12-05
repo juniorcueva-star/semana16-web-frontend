@@ -9,11 +9,11 @@ export function cuando(r) {
 }
 
 export function estadoDe(r) {
-  if (r.estado === 'CANCELADA') return { texto: 'Cancelada', clase: 'text-reservada' };
+  if (r.estado === 'CANCELADA') return { clave: 'cancelada', texto: 'Cancelada' };
   const { empezo, termino } = cuando(r);
-  if (termino) return { texto: 'Terminada', clase: 'text-cerrado' };
-  if (empezo) return { texto: 'Es ahora', clase: 'text-libre' };
-  return { texto: 'Por venir', clase: 'text-lima' };
+  if (termino) return { clave: 'completada', texto: 'Completada' };
+  if (empezo) return { clave: 'proceso', texto: 'En proceso' };
+  return { clave: 'pendiente', texto: 'Aún no empieza' };
 }
 
 // Cuentas para el resumen de un historial.

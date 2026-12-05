@@ -31,6 +31,7 @@ export default function Estadisticas() {
 
   return (
     <section aria-label="Estadísticas" className="space-y-4">
+      <h2 className="text-3xl">Estadísticas</h2>
       <div className="flex flex-wrap items-end gap-3">
         {['desde', 'hasta'].map((campo) => (
           <label key={campo} className="grow sm:grow-0">
@@ -43,7 +44,7 @@ export default function Estadisticas() {
             />
           </label>
         ))}
-        <a href={`/api/admin/report.csv${consulta}`} download className="boton boton-lima">
+        <a href={`/api/admin/report.csv${consulta}`} download className="boton boton-linea">
           Descargar CSV
         </a>
       </div>

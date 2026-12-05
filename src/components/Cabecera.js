@@ -6,7 +6,7 @@ import { SITIO } from '@/lib/sitio';
 export default function Cabecera({ children, flotante = true }) {
   return (
     <header
-      className={`border-linea/60 bg-noche/70 inset-x-0 top-0 z-30 border-b backdrop-blur-md ${
+      className={`barra-blanca inset-x-0 top-0 z-30 backdrop-blur-md ${
         flotante ? 'fixed' : 'sticky'
       }`}
     >
@@ -17,7 +17,7 @@ export default function Cabecera({ children, flotante = true }) {
             ·
           </span>
         </Link>
-        <nav className="flex flex-wrap items-center text-[0.66rem] font-medium uppercase sm:gap-1 sm:text-xs sm:tracking-[0.16em]">{children}</nav>
+        <nav className="flex grow flex-wrap items-center justify-between text-[0.66rem] font-medium whitespace-nowrap uppercase sm:justify-end sm:gap-1 sm:text-xs sm:tracking-[0.16em]">{children}</nav>
       </div>
     </header>
   );
@@ -27,7 +27,7 @@ export function EnlaceMenu({ href, children, className = '' }) {
   return (
     <Link
       href={href}
-      className={`text-niebla hover:text-lima flex min-h-11 items-center px-1.5 transition-colors sm:px-3 ${className}`}
+      className={`text-niebla hover:text-lima flex min-h-11 items-center px-0.5 transition-colors sm:px-3 ${className}`}
     >
       {children}
     </Link>

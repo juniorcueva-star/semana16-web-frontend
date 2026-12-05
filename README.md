@@ -36,7 +36,7 @@ npm run dev
 | `/panel/alumno` | encargado y admin | buscar por DNI: datos, foto, balón e historial del alumno |
 | `/panel/reservar` | encargado y admin | reservar con el DNI del alumno |
 | `/panel/reservas` | encargado y admin | historial de cada cancha, con resumen |
-| `/admin` | admin | estadísticas, CSV, canchas y nuevos encargados |
+| `/admin` | admin | reservas de cada cancha por fecha, Excel y CSV, estadísticas, canchas y encargados |
 
 El público solo ve horas libres u ocupadas, nunca nombres ni DNI.
 
@@ -54,7 +54,11 @@ La distribución sale del plano oficial ([docs/plano.png](docs/plano.png)) y est
 `src/lib/distribucion.js`: para mover una cancha se cambian los números de su caja.
 
 - Verde: libre ahora. Rojo: reservada. Gris: cerrado.
-- Al tocar una cancha se eleva y la cámara se acerca.
+- Al tocar una cancha se eleva y la cámara se acerca. Arrastrando de lado se gira.
+- Cada cancha tiene sus detalles (arcos con red, tableros, piso de madera o césped) y alrededor hay
+  reja, reflectores, árboles y tribuna.
+- Si una cancha está reservada ahora, se ven jugadores. "Ver partido" los muestra en todas como
+  demostración.
 - La disponibilidad se actualiza cada 30 segundos.
 - Si el equipo no soporta 3D, queda la lista de canchas.
 

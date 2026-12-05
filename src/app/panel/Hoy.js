@@ -5,31 +5,25 @@ import Aviso from '@/components/Aviso';
 import BotonCancelar from '@/components/BotonCancelar';
 import BotonesBalon from '@/components/BotonesBalon';
 import DatosAlumno from '@/components/DatosAlumno';
+import EstadoReserva from '@/components/EstadoReserva';
 import { pedir } from '@/lib/api';
-import { ahoraEnLima, aMinutos, fechaLarga, hoyEnLima } from '@/lib/fechas';
+import { fechaLarga, hoyEnLima } from '@/lib/fechas';
+import { estadoDe } from '@/lib/reservas';
 import { textoDuracion } from '@/lib/turnos';
 import { useAccion } from '@/lib/useAccion';
 import { useConsultaPeriodica } from '@/lib/useDisponibilidad';
 
-function momento(reserva) {
-  const { minutos } = ahoraEnLima();
-  if (aMinutos(reserva.fin) <= minutos) return { texto: 'Ya terminó', clase: 'text-cerrado' };
-  if (aMinutos(reserva.inicio) <= minutos) return { texto: 'Es ahora', clase: 'text-libre' };
-  return { texto: 'Más tarde', clase: 'text-lima' };
-}
-
 function Turno({ reserva, ocupada, enviar }) {
-  const estado = momento(reserva);
-  const debeBalon =
-    estado.texto === 'Ya terminó' && reserva.balonEntregadoEn && !reserva.balonDevueltoEn;
+  const { clave } = estadoDe(reserva);
+  const debeBalon = clave === 'completada' && reserva.balonEntregadoEn && !reserva.balonDevueltoEn;
 
   return (
-    <li className={`tarjeta space-y-3 p-4 sm:p-5 ${estado.texto === 'Es ahora' ? 'border-libre' : ''}`}>
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
+    <li className={`tarjeta space-y-3 p-4 sm:p-5 ${clave === 'proceso' ? 'ring-lima ring-4' : ''}`}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-3xl tabular-nums">
           {reserva.inicio} – {reserva.fin}
         </p>
-        <p className={`text-xs tracking-widest uppercase ${estado.clase}`}>{estado.texto}</p>
+        <EstadoReserva reserva={reserva} />
       </div>
       <p className="etiqueta">
         {reserva.cancha.nombre} · {textoDuracion(reserva.duracion)}

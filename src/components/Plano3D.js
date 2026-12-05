@@ -1,17 +1,20 @@
 'use client';
 
-import { RoundedBox } from '@react-three/drei';
+import { RoundedBox, Sparkles } from '@react-three/drei';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useMemo, useRef, useState } from 'react';
 import { MathUtils, Vector3 } from 'three';
-import CanchaBasquet from './CanchaBasquet';
-import CanchaFutbol from './CanchaFutbol';
 import Etiqueta3D from './Etiqueta3D';
-import { TERRENO, ZONAS, ubicar } from '@/lib/distribucion';
+import CanchaBasquet from './plano3d/CanchaBasquet';
+import CanchaFutbol from './plano3d/CanchaFutbol';
+import Entorno from './plano3d/Entorno';
+import Juego from './plano3d/Juego';
+import { TERRENO, ubicar } from '@/lib/distribucion';
 import { ESTADOS_CANCHA, estadoAhora } from '@/lib/estados';
 
 const FOV = 36;
-const ELEVACION = MathUtils.degToRad(56);
+const ELEVACION = MathUtils.degToRad(50);
+const GIRO_MAXIMO = 1.2;
 
 // Distancia a la que una caja (ancho x fondo) entra completa en pantalla.
 function distanciaPara(ancho, fondo, aspecto) {
@@ -35,23 +38,27 @@ function distanciaPara(ancho, fondo, aspecto) {
   return distancia;
 }
 
-// La cámara se acerca con suavidad a la cancha seleccionada.
-function Camara({ enfoque }) {
+// La cámara se acerca con suavidad a la cancha elegida y se puede girar arrastrando.
+function Camara({ enfoque, giro, quieto }) {
   const { size } = useThree();
   const mirando = useRef(new Vector3());
   const iniciada = useRef(false);
 
-  useFrame(({ camera }, delta) => {
+  useFrame(({ camera, clock }, delta) => {
     const aspecto = size.width / size.height;
     const objetivo = new Vector3(enfoque?.posicion[0] ?? 0, 0, enfoque?.posicion[1] ?? 0);
     // Al enfocar se deja margen para seguir viendo el entorno.
     const distancia = enfoque
-      ? distanciaPara(enfoque.ancho * 1.45, enfoque.fondo * 1.35, aspecto)
-      : distanciaPara(TERRENO.ancho * 1.03, TERRENO.fondo * 1.03, aspecto);
+      ? distanciaPara(enfoque.ancho * 1.45, enfoque.fondo * 1.3, aspecto)
+      : distanciaPara(TERRENO.ancho * 1.04, TERRENO.fondo * 1.02, aspecto);
+    // Un vaivén lento para que el plano se sienta vivo.
+    const vaiven = quieto || enfoque ? 0 : Math.sin(clock.elapsedTime * 0.18) * 0.12;
+    const angulo = giro.current + vaiven;
+    const lejos = Math.cos(ELEVACION) * distancia;
     const destino = new Vector3(
-      objetivo.x,
+      objetivo.x + Math.sin(angulo) * lejos,
       Math.sin(ELEVACION) * distancia,
-      objetivo.z + Math.cos(ELEVACION) * distancia,
+      objetivo.z + Math.cos(angulo) * lejos,
     );
 
     const t = iniciada.current ? 1 - Math.exp(-4 * delta) : 1;
@@ -64,7 +71,7 @@ function Camara({ enfoque }) {
   return null;
 }
 
-function Cancha({ cancha, sitio, seleccionada, onSeleccionar }) {
+function Cancha({ cancha, sitio, seleccionada, onSeleccionar, demostracion, quieto }) {
   const grupo = useRef();
   const [encima, setEncima] = useState(false);
   const estado = estadoAhora(cancha.hoy);
@@ -73,12 +80,13 @@ function Cancha({ cancha, sitio, seleccionada, onSeleccionar }) {
   const vertical = sitio.fondo > sitio.ancho;
   const largo = vertical ? sitio.fondo : sitio.ancho;
   const ancho = vertical ? sitio.ancho : sitio.fondo;
-  const Dibujo = cancha.deporte === 'BASQUET' ? CanchaBasquet : CanchaFutbol;
+  const basquet = cancha.deporte === 'BASQUET';
+  const Dibujo = basquet ? CanchaBasquet : CanchaFutbol;
   const resaltada = encima || seleccionada;
 
   // Animación: la cancha se eleva al pasar el dedo o el mouse.
   useFrame((_, delta) => {
-    const altura = seleccionada ? 0.5 : encima ? 0.32 : 0.1;
+    const altura = seleccionada ? 0.45 : encima ? 0.3 : 0.1;
     grupo.current.position.y = MathUtils.damp(grupo.current.position.y, altura, 8, delta);
   });
 
@@ -93,7 +101,8 @@ function Cancha({ cancha, sitio, seleccionada, onSeleccionar }) {
         position-y={0.1}
         onClick={(e) => {
           e.stopPropagation();
-          onSeleccionar(cancha.id);
+          // Si fue un arrastre para girar, no cuenta como toque.
+          if (e.delta < 6) onSeleccionar(cancha.id);
         }}
         onPointerOver={(e) => {
           e.stopPropagation();
@@ -105,104 +114,94 @@ function Cancha({ cancha, sitio, seleccionada, onSeleccionar }) {
           cursor('auto');
         }}
       >
-        {/* Base con el color del estado actual */}
+        {/* Borde con el color del estado actual */}
         <RoundedBox
-          args={[sitio.ancho + 0.34, 0.1, sitio.fondo + 0.34]}
+          args={[sitio.ancho + 0.36, 0.1, sitio.fondo + 0.36]}
           radius={0.045}
-          position={[0, -0.07, 0]}
+          position={[0, -0.055, 0]}
         >
           <meshStandardMaterial
             color={color}
             emissive={color}
-            emissiveIntensity={resaltada ? 0.9 : 0.4}
+            emissiveIntensity={resaltada ? 1 : 0.5}
           />
         </RoundedBox>
         <group rotation-y={vertical ? Math.PI / 2 : 0}>
-          <Dibujo largo={largo} ancho={ancho} apagada={estado === 'cerrada'} />
+          <Dibujo largo={largo} ancho={ancho} apagada={estado === 'cerrada' && !demostracion} />
+          <Juego
+            largo={largo}
+            ancho={ancho}
+            basquet={basquet}
+            jugando={demostracion || estado === 'reservada'}
+            saltando={estado === 'libre'}
+            quieto={quieto}
+          />
         </group>
         <Etiqueta3D
-          position={[0, 1.2, 0]}
+          position={[0, 2, 0]}
           titulo={cancha.nombre}
           detalle={texto}
           color={color}
           destacada={seleccionada}
+          ancho={3.3}
         />
       </group>
     </group>
   );
 }
 
-function Zona({ zona }) {
-  const [x, z] = zona.posicion;
-  return (
-    <group position={[x, 0, z]}>
-      {zona.escalones ? (
-        Array.from({ length: 6 }, (_, i) => (
-          <mesh key={i} position={[-zona.ancho / 2 + (zona.ancho / 6) * (i + 0.5), 0.05 * (i + 1), 0]}>
-            <boxGeometry args={[zona.ancho / 6, 0.1 * (i + 1), zona.fondo]} />
-            <meshStandardMaterial color={i % 2 ? '#7d827f' : '#8d928f'} />
-          </mesh>
-        ))
-      ) : (
-        <mesh position={[0, 0.1, 0]}>
-          <boxGeometry args={[zona.ancho, 0.2, zona.fondo]} />
-          <meshStandardMaterial color="#6f746f" />
-        </mesh>
-      )}
-      <Etiqueta3D position={[0, 0.8, 0]} titulo={zona.nombre} ancho={3.6} />
-    </group>
-  );
-}
-
-// Piso del recinto y muro perimetral.
-function Terreno() {
-  const { ancho, fondo } = TERRENO;
-  const muro = 0.28;
-  return (
-    <group>
-      <mesh position={[0, -0.15, 0]}>
-        <boxGeometry args={[ancho, 0.2, fondo]} />
-        <meshStandardMaterial color="#24352b" roughness={1} />
-      </mesh>
-      {[-1, 1].map((lado) => (
-        <group key={lado}>
-          <mesh position={[0, 0.1, (lado * (fondo - muro)) / 2]}>
-            <boxGeometry args={[ancho, 0.35, muro]} />
-            <meshStandardMaterial color="#0b0f0d" />
-          </mesh>
-          <mesh position={[(lado * (ancho - muro)) / 2, 0.1, 0]}>
-            <boxGeometry args={[muro, 0.35, fondo]} />
-            <meshStandardMaterial color="#0b0f0d" />
-          </mesh>
-        </group>
-      ))}
-    </group>
-  );
-}
-
-export default function Plano3D({ canchas, seleccion, onSeleccionar }) {
+export default function Plano3D({ canchas, seleccion, onSeleccionar, demostracion }) {
   const ubicadas = useMemo(() => ubicar(canchas), [canchas]);
   const enfoque = ubicadas.find((u) => u.cancha.id === seleccion)?.sitio;
   // En celular se baja la calidad para que vaya fluido.
   const movil = typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches;
+  const quieto =
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const giro = useRef(0);
+  const arrastre = useRef(null);
 
   return (
     <Canvas
       aria-label="Plano en 3D de las canchas"
+      shadows={!movil}
       dpr={movil ? [1, 1.25] : [1, 2]}
-      gl={{ antialias: !movil, powerPreference: 'low-power' }}
+      gl={{ antialias: !movil }}
       camera={{ fov: FOV, position: [0, 24, 16] }}
-      // pan-y: deslizar el dedo sobre el plano sigue moviendo la página.
-      style={{ touchAction: 'pan-y' }}
+      // pan-y: deslizar hacia arriba mueve la página; de lado, gira el plano.
+      style={{ touchAction: 'pan-y', cursor: 'grab' }}
+      onPointerDown={(e) => {
+        arrastre.current = e.clientX;
+      }}
+      onPointerMove={(e) => {
+        if (arrastre.current === null || !e.buttons) return;
+        const avance = (e.clientX - arrastre.current) * 0.006;
+        giro.current = MathUtils.clamp(giro.current - avance, -GIRO_MAXIMO, GIRO_MAXIMO);
+        arrastre.current = e.clientX;
+      }}
+      onPointerUp={() => {
+        arrastre.current = null;
+      }}
     >
-      <ambientLight intensity={1.1} />
-      <directionalLight position={[8, 16, 6]} intensity={1.8} color="#fff1d6" />
-      <directionalLight position={[-10, 8, -8]} intensity={0.6} color="#9fc2ff" />
-      <Camara enfoque={enfoque} />
-      <Terreno />
-      {ZONAS.map((zona) => (
-        <Zona key={zona.nombre} zona={zona} />
-      ))}
+      <hemisphereLight args={['#eaf4ff', '#2f6b48', 1.5]} />
+      <directionalLight
+        position={[9, 18, 8]}
+        intensity={1.9}
+        color="#fff6e4"
+        castShadow={!movil}
+        shadow-mapSize={[2048, 2048]}
+        shadow-camera-left={-12}
+        shadow-camera-right={12}
+        shadow-camera-top={12}
+        shadow-camera-bottom={-12}
+        shadow-bias={-0.0004}
+      />
+      <directionalLight position={[-10, 8, -8]} intensity={0.5} color="#a9c8ff" />
+      <Camara enfoque={enfoque} giro={giro} quieto={quieto} />
+      <Entorno />
+      {quieto ? null : (
+        <Sparkles count={movil ? 30 : 80} scale={[16, 4, 20]} position={[0, 2.5, 0]} size={3} speed={0.3} color="#fffbe0" />
+      )}
       {ubicadas.map(({ cancha, sitio }) => (
         <Cancha
           key={cancha.id}
@@ -210,6 +209,8 @@ export default function Plano3D({ canchas, seleccion, onSeleccionar }) {
           sitio={sitio}
           seleccionada={cancha.id === seleccion}
           onSeleccionar={onSeleccionar}
+          demostracion={demostracion}
+          quieto={quieto}
         />
       ))}
     </Canvas>

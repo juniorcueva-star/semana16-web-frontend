@@ -168,13 +168,32 @@
     border-color: var(--color-lima);
     background: color-mix(in srgb, var(--color-lima) 14%, transparent);
   }
+  /* Zonas blancas: dentro de ellas los mismos nombres de color pasan a ser los de fondo claro. */
+  .tarjeta,
+  .barra-blanca {
+    --color-marfil: #0b2a1d;
+    --color-niebla: #4d6557;
+    --color-lima: #2f730f;
+    --color-lima-claro: #255c0b;
+    --color-libre: #0f7a45;
+    --color-reservada: #b93426;
+    --color-cerrado: #6a786f;
+    --color-linea: #c9d8ce;
+    --color-noche: #ffffff;
+    --color-pino: #eef4ef;
+    --color-perla: #0b2a1d;
+    color: var(--color-marfil);
+    color-scheme: light;
+  }
   .tarjeta {
-    border: 1px solid color-mix(in srgb, var(--color-perla) 16%, transparent);
+    border: 1px solid #ffffff;
     border-radius: 1.25rem;
-    background: linear-gradient(160deg, var(--color-musgo), var(--color-pino) 70%);
-    box-shadow:
-      inset 0 1px 0 rgb(245 242 232 / 0.1),
-      0 1.2rem 2.5rem -1.5rem rgb(0 0 0 / 0.8);
+    background: linear-gradient(160deg, #ffffff 55%, #eef5ea);
+    box-shadow: 0 1.2rem 2.5rem -1.4rem rgb(0 0 0 / 0.85);
+  }
+  .barra-blanca {
+    border-bottom: 3px solid #c6f36b;
+    background: rgb(255 255 255 / 0.94);
   }
   /* Tarjeta clara color perla con texto verde oscuro. */
   .tarjeta-perla {
@@ -182,6 +201,13 @@
     background: linear-gradient(150deg, #fffdf7, #e9e6d8 55%, #f7f5ec);
     color: var(--color-pino);
     box-shadow: 0 1.5rem 3rem -1.5rem rgb(0 0 0 / 0.75);
+  }
+  /* Cielo de atardecer detrás del plano 3D. */
+  .tarjeta-cielo {
+    border: 3px solid var(--color-perla);
+    border-radius: 1.5rem;
+    background: linear-gradient(180deg, #0c2f5c 0%, #2b6f8f 35%, #14583a 75%);
+    box-shadow: 0 1.5rem 3rem -1.5rem rgb(0 0 0 / 0.85);
   }
   .levanta {
     transition: translate 0.3s, box-shadow 0.3s, border-color 0.3s;

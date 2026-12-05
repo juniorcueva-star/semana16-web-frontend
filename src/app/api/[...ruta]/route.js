@@ -20,7 +20,7 @@ const PERMITIDAS = [
   ['POST', /^students\/search$/],
   ['GET', /^students\/\d+\/photo$/],
   ['POST', /^users$/],
-  ['GET', /^admin\/(stats|report\.csv)$/],
+  ['GET', /^admin\/(stats|report\.(csv|xlsx))$/],
 ];
 
 const error = (status, mensaje) => NextResponse.json({ error: mensaje }, { status });

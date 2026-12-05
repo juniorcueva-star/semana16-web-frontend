@@ -28,7 +28,7 @@ export default async function PaginaLogin({ searchParams }) {
       />
       <div className="bg-noche/45 absolute inset-0" />
 
-      <div className="animate-entra border-perla/25 bg-noche/75 relative w-full max-w-md rounded-3xl border p-7 shadow-2xl backdrop-blur-xl sm:p-9">
+      <div className="tarjeta animate-entra relative w-full max-w-md p-7 sm:p-9">
         <p className="etiqueta">{SITIO.nombre}</p>
         <h1 className="mt-2 text-4xl">Bienvenido</h1>
         <p className="text-niebla mt-2 text-sm">Escribe tu correo y tu contraseña.</p>

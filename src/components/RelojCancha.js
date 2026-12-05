@@ -49,9 +49,9 @@ export function LineaDelDia() {
     <div className="pt-8">
       <div className="relative">
         <div className="font-titulo flex h-16 overflow-hidden rounded-2xl text-center text-lg">
-          <p className="bg-cesped grid basis-[40%] place-items-center">Mañana</p>
+          <p className="bg-cesped grid basis-[40%] place-items-center text-white">Mañana</p>
           <p className="bg-reservada/25 text-niebla grid basis-[10%] place-items-center text-xs">Almuerzo</p>
-          <p className="bg-cesped grid basis-[50%] place-items-center">Tarde</p>
+          <p className="bg-cesped grid basis-[50%] place-items-center text-white">Tarde</p>
         </div>
         {visible ? (
           <div className="bg-lima absolute -top-2 -bottom-2 w-1 -translate-x-1/2 rounded-full" style={{ left: posicion(minutos) }}>

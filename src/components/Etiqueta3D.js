@@ -15,25 +15,32 @@ function dibujar({ titulo, detalle, color, destacada }) {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
-  if (detalle) {
+  const caja = (x, y, ancho, alto, relleno) => {
     ctx.beginPath();
-    ctx.roundRect(8, 8, ANCHO - 16, ALTO - 16, 82);
-    ctx.fillStyle = 'rgba(7, 13, 10, 0.88)';
+    ctx.roundRect(x, y, ancho, alto, alto / 2);
+    ctx.fillStyle = relleno;
     ctx.fill();
-    ctx.lineWidth = destacada ? 8 : 3;
-    ctx.strokeStyle = destacada ? '#c6f36b' : '#2c5944';
+  };
+
+  if (detalle) {
+    // Cartel blanco con una pastilla del color del estado.
+    caja(8, 8, ANCHO - 16, ALTO - 16, '#ffffff');
+    ctx.lineWidth = destacada ? 10 : 4;
+    ctx.strokeStyle = destacada ? '#c6f36b' : color;
     ctx.stroke();
 
-    ctx.fillStyle = '#f5f2e8';
-    ctx.font = `800 74px ${fuente('--fuente-titulo')}`;
-    ctx.fillText(titulo.toUpperCase(), ANCHO / 2, 70, ANCHO - 60);
-    ctx.fillStyle = color;
-    ctx.font = `600 34px ${fuente('--fuente-texto')}`;
-    ctx.fillText(detalle.toUpperCase(), ANCHO / 2, 128, ANCHO - 60);
+    ctx.fillStyle = '#0b2a1d';
+    ctx.font = `800 76px ${fuente('--fuente-titulo')}`;
+    ctx.fillText(titulo.toUpperCase(), ANCHO / 2, 62, ANCHO - 60);
+    caja(76, 106, ANCHO - 152, 52, color);
+    ctx.fillStyle = '#04140e';
+    ctx.font = `700 32px ${fuente('--fuente-texto')}`;
+    ctx.fillText(detalle.toUpperCase(), ANCHO / 2, 134, ANCHO - 180);
   } else {
-    ctx.fillStyle = '#f5f2e8';
-    ctx.font = `600 42px ${fuente('--fuente-texto')}`;
-    ctx.fillText(titulo.toUpperCase(), ANCHO / 2, ALTO / 2, ANCHO - 20);
+    caja(20, 50, ANCHO - 40, 80, 'rgba(255, 255, 255, 0.92)');
+    ctx.fillStyle = '#0b2a1d';
+    ctx.font = `700 38px ${fuente('--fuente-texto')}`;
+    ctx.fillText(titulo.toUpperCase(), ANCHO / 2, ALTO / 2, ANCHO - 70);
   }
 
   const textura = new CanvasTexture(lienzo);

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useCallback, useState } from 'react';
 import Aviso from '@/components/Aviso';
 import BotonCancelar from '@/components/BotonCancelar';
+import EstadoReserva from '@/components/EstadoReserva';
 import Resumen from '@/components/Resumen';
 import Tablero from '@/components/Tablero';
 import { pedir } from '@/lib/api';
@@ -50,6 +51,7 @@ export default function MiCancha({ nuevo }) {
           <ul className="grid gap-3 md:grid-cols-2">
             {proximas.map((r) => (
               <li key={r.id} className="tarjeta border-lima/60 space-y-2 p-5">
+                <EstadoReserva reserva={r} />
                 <p className="etiqueta">
                   {r.cancha.nombre} · {textoDuracion(r.duracion)}
                 </p>

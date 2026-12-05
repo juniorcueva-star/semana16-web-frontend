@@ -10,7 +10,7 @@ export default function BotonSalir() {
     <button
       type="button"
       onClick={salir}
-      className="text-niebla hover:text-lima min-h-11 px-1.5 uppercase sm:px-3"
+      className="text-niebla hover:text-lima min-h-11 px-0.5 uppercase sm:px-3"
     >
       Salir
     </button>

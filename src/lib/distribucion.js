@@ -4,7 +4,7 @@
 const ESCALA = 1 / 40;
 const CENTRO = { x: 279.5, y: 357 };
 
-const caja = ({ x, y, ancho, alto }) => ({
+export const caja = ({ x, y, ancho, alto }) => ({
   posicion: [(x + ancho / 2 - CENTRO.x) * ESCALA, (y + alto / 2 - CENTRO.y) * ESCALA],
   ancho: ancho * ESCALA, // eje este-oeste
   fondo: alto * ESCALA, // eje norte-sur

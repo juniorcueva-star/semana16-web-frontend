@@ -146,7 +146,7 @@ export default function Inicio() {
               <li key={cancha.id} className="aparece">
                 <Link
                   href={`/canchas/${cancha.id}`}
-                  className="tarjeta levanta group relative flex min-h-[26rem] items-end overflow-hidden"
+                  className="border-perla levanta group relative flex min-h-[26rem] items-end overflow-hidden rounded-3xl border-4 shadow-xl"
                 >
                   <Image
                     src={cancha.foto}
