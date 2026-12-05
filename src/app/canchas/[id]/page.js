@@ -1,0 +1,44 @@
+import { notFound } from 'next/navigation';
+import Cabecera, { EnlaceMenu } from '@/components/Cabecera';
+import Pie from '@/components/Pie';
+import Tablero from '@/components/Tablero';
+import { obtenerCanchas } from '@/lib/servidor';
+
+async function buscar(params) {
+  const { id } = await params;
+  if (!/^[1-9]\d{0,8}$/.test(id)) notFound();
+
+  const canchas = await obtenerCanchas();
+  const cancha = canchas.find((c) => c.id === Number(id));
+  // Si el backend no respondió, no se puede saber si existe: se muestra la página igual.
+  if (!cancha && canchas.length > 0) notFound();
+  return { id: Number(id), nombre: cancha?.nombre ?? `Cancha ${id}` };
+}
+
+export async function generateMetadata({ params }) {
+  const { id, nombre } = await buscar(params);
+  return {
+    title: nombre,
+    description: `Horarios libres y reservados de ${nombre}.`,
+    alternates: { canonical: `/canchas/${id}` },
+  };
+}
+
+export default async function PaginaCancha({ params }) {
+  const { id, nombre } = await buscar(params);
+
+  return (
+    <>
+      <Cabecera>
+        <EnlaceMenu href="/">Inicio</EnlaceMenu>
+        <EnlaceMenu href="/login">Ingresar</EnlaceMenu>
+      </Cabecera>
+      <main className="mx-auto min-h-svh max-w-7xl px-5 pt-24">
+        <p className="etiqueta">Disponibilidad</p>
+        <h1 className="mt-2 mb-6 text-4xl">{nombre}</h1>
+        <Tablero key={id} canchaInicial={id} />
+      </main>
+      <Pie />
+    </>
+  );
+}
