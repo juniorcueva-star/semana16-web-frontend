@@ -7,7 +7,7 @@ import { hoyEnLima } from './fechas';
 const CADA = 30_000;
 
 // Ejecuta la consulta al entrar y cada 30 segundos mientras la pestaña esté visible.
-function useConsultaPeriodica(consultar) {
+export function useConsultaPeriodica(consultar) {
   const [estado, setEstado] = useState({ datos: null, error: null });
   const [version, setVersion] = useState(0);
 

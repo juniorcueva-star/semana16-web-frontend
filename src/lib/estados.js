@@ -1,4 +1,4 @@
-import { ahoraEnLima } from './fechas';
+import { ahoraEnLima, aMinutos } from './fechas';
 
 // Estado de la cancha en este momento (colores del plano).
 export const ESTADOS_CANCHA = {
@@ -12,10 +12,12 @@ export function estadoAhora(disponibilidad) {
   if (!disponibilidad) return 'cargando';
   if (!disponibilidad.cancha.activa) return 'cerrada';
 
-  const { fecha, hora } = ahoraEnLima();
+  const { fecha, minutos } = ahoraEnLima();
   if (disponibilidad.fecha !== fecha) return 'cargando';
 
-  const bloque = disponibilidad.bloques.find((b) => Number(b.inicio.slice(0, 2)) === hora);
+  const bloque = disponibilidad.bloques.find(
+    (b) => aMinutos(b.inicio) <= minutos && minutos < aMinutos(b.fin),
+  );
   if (bloque?.estado === 'LIBRE') return 'libre';
   if (bloque?.estado === 'RESERVADA') return 'reservada';
   return 'cerrada';

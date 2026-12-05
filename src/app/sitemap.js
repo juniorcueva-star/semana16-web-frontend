@@ -9,6 +9,7 @@ export default async function sitemap() {
 
   return [
     { url: SITIO.url, changeFrequency: 'daily', priority: 1 },
+    { url: `${SITIO.url}/registro`, changeFrequency: 'monthly', priority: 0.8 },
     ...ids.map((id) => ({
       url: `${SITIO.url}/canchas/${id}`,
       changeFrequency: 'daily',

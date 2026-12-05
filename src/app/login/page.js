@@ -7,7 +7,7 @@ import portada from '../../../public/portada.jpg';
 export const metadata = { title: 'Ingresar', robots: { index: false } };
 
 // Solo se aceptan destinos internos conocidos (evita redirecciones a otros sitios).
-const DESTINOS = ['/panel', '/panel/reservas', '/admin'];
+const DESTINOS = ['/mi-cancha', '/panel', '/panel/reservar', '/panel/reservas', '/admin'];
 
 export default async function PaginaLogin({ searchParams }) {
   const { destino, expirada } = await searchParams;
@@ -28,11 +28,14 @@ export default async function PaginaLogin({ searchParams }) {
       <div className="border-oro/25 bg-noche/70 relative w-full max-w-sm rounded-3xl border p-7 shadow-2xl backdrop-blur-xl sm:p-9">
         <p className="etiqueta">{SITIO.nombre}</p>
         <h1 className="mt-2 text-4xl">Bienvenido</h1>
-        <p className="text-niebla mt-2 text-sm">Acceso para encargados y administración.</p>
+        <p className="text-niebla mt-2 text-sm">Escribe tu correo y tu contraseña.</p>
         <FormLogin
           destino={DESTINOS.includes(destino) ? destino : null}
           expirada={Boolean(expirada)}
         />
+        <Link href="/registro" className="boton boton-linea mt-3 w-full">
+          Soy alumno nuevo
+        </Link>
         <Link
           href="/"
           className="text-niebla hover:text-oro mt-4 flex min-h-11 items-center justify-center text-sm"

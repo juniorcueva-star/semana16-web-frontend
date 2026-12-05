@@ -3,17 +3,19 @@ import BotonSalir from './BotonSalir';
 import Cabecera, { EnlaceMenu } from './Cabecera';
 import { obtenerUsuario } from '@/lib/servidor';
 
-// Layout compartido por /panel y /admin: confirma la sesión y el rol en el servidor.
+// Layout compartido por /panel y /admin: solo personal. Se confirma en el servidor.
 export default async function ZonaPrivada({ children, soloAdmin = false }) {
   const usuario = await obtenerUsuario();
   if (!usuario) redirect('/login?expirada=1');
+  if (usuario.rol === 'ALUMNO') redirect('/mi-cancha');
   if (soloAdmin && usuario.rol !== 'ADMIN') redirect('/panel');
 
   return (
     <>
       <Cabecera>
-        <EnlaceMenu href="/panel">Plano</EnlaceMenu>
-        <EnlaceMenu href="/panel/reservas">Reservas</EnlaceMenu>
+        <EnlaceMenu href="/panel">Hoy</EnlaceMenu>
+        <EnlaceMenu href="/panel/reservar">Reservar</EnlaceMenu>
+        <EnlaceMenu href="/panel/reservas">Historial</EnlaceMenu>
         {usuario.rol === 'ADMIN' ? <EnlaceMenu href="/admin">Admin</EnlaceMenu> : null}
         <BotonSalir />
       </Cabecera>

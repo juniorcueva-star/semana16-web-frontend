@@ -1,6 +1,6 @@
 # La Cancha - Frontend
 
-Web para consultar y registrar reservas de 3 canchas (dos de grass y una de básquet), con plano 3D.
+Web para reservar 3 canchas (dos de grass y una de básquet), con plano 3D y control del balón.
 Backend: [semana16-web-backend](https://github.com/juniorcueva-star/semana16-web-backend).
 
 **Tecnologías:** Next.js 16 (App Router), React 19, Tailwind CSS 4, three.js con
@@ -27,9 +27,12 @@ npm run dev
 |------|--------|-----------|
 | `/` | público | portada, plano 3D y horarios |
 | `/canchas/[id]` | público | horarios de una cancha |
-| `/login` | público | ingreso del personal |
-| `/panel` | encargado y admin | plano y formulario de reserva |
-| `/panel/reservas` | encargado y admin | cancelar y marcar devolución del balón |
+| `/registro` | público | cuenta de alumno en 3 pasos |
+| `/login` | público | ingreso de alumnos y personal |
+| `/mi-cancha` | alumno | reservar, ver y cancelar su reserva |
+| `/panel` | encargado y admin | reservas de hoy y entrega del balón |
+| `/panel/reservar` | encargado y admin | reservar con el DNI del alumno |
+| `/panel/reservas` | encargado y admin | historial por fechas y cancha |
 | `/admin` | admin | estadísticas, CSV, canchas y nuevos encargados |
 
 El público solo ve horas libres u ocupadas, nunca nombres ni DNI.
@@ -38,8 +41,9 @@ El público solo ve horas libres u ocupadas, nunca nombres ni DNI.
 
 El navegador llama a `/api/...` de Next, y Next llama al backend. El token se guarda en una cookie
 `httpOnly`, así que JavaScript no puede leerlo. Los route handlers solo dejan pasar una lista fija
-de rutas y rechazan cambios enviados desde otro sitio. `src/proxy.js` bloquea `/panel` y `/admin`
-sin sesión, y cada sección confirma el rol en el servidor.
+de rutas y rechazan cambios enviados desde otro sitio. `src/proxy.js` bloquea `/mi-cancha`, `/panel`
+y `/admin` sin sesión, y cada sección confirma el rol en el servidor. La foto del DNI se achica en
+el navegador antes de enviarse.
 
 ## Plano 3D
 

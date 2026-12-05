@@ -8,7 +8,10 @@ export default function Inicio() {
   return (
     <>
       <Cabecera>
-        <EnlaceMenu href="#plano">Canchas</EnlaceMenu>
+        <EnlaceMenu href="#plano" className="max-sm:hidden">
+          Canchas
+        </EnlaceMenu>
+        <EnlaceMenu href="/registro">Registrarme</EnlaceMenu>
         <EnlaceMenu href="/login">Ingresar</EnlaceMenu>
       </Cabecera>
 
@@ -39,13 +42,16 @@ export default function Inicio() {
               Mira en vivo qué cancha está libre y a qué hora, antes de salir.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#plano" className="boton boton-oro">
-                Ver canchas
+              <a href="/registro" className="boton boton-oro">
+                Crear mi cuenta
               </a>
               <a href="/login" className="boton boton-linea">
-                Soy encargado
+                Ya tengo cuenta
               </a>
             </div>
+            <a href="#plano" className="text-marfil/80 hover:text-oro mt-2 inline-flex min-h-11 items-center text-sm underline">
+              Ver las canchas libres ↓
+            </a>
           </div>
         </section>
 

@@ -1,12 +1,13 @@
-import Reservas from './Reservas';
+import Historial from './Historial';
 
-export const metadata = { title: 'Reservas' };
+export const metadata = { title: 'Historial' };
 
-export default function PaginaReservas() {
+export default function PaginaHistorial() {
   return (
     <>
-      <h1 className="text-4xl">Reservas del día</h1>
-      <Reservas />
+      <h1 className="text-4xl">Historial de reservas</h1>
+      <p className="text-niebla mt-2 text-sm">Todas las reservas, con sus horas y el balón.</p>
+      <Historial />
     </>
   );
 }

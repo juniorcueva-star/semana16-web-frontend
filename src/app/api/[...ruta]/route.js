@@ -9,7 +9,13 @@ const PERMITIDAS = [
   ['PUT', /^courts\/\d+$/],
   ['GET', /^reservations$/],
   ['POST', /^reservations$/],
-  ['PATCH', /^reservations\/\d+\/(cancel|return-ball)$/],
+  ['PATCH', /^reservations\/\d+\/(cancel|ball)$/],
+  ['GET', /^careers$/],
+  ['GET', /^me\/reservations$/],
+  ['POST', /^me\/reservations$/],
+  ['PATCH', /^me\/reservations\/\d+\/cancel$/],
+  ['POST', /^students\/search$/],
+  ['GET', /^students\/\d+\/photo$/],
   ['POST', /^users$/],
   ['GET', /^admin\/(stats|report\.csv)$/],
 ];
@@ -42,7 +48,7 @@ async function puente(request, { params }) {
 
   if (res.status === 401) (await cookies()).delete(COOKIE);
 
-  const headers = { 'Cache-Control': 'no-store' };
+  const headers = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
   for (const nombre of ['content-type', 'content-disposition']) {
     const valor = res.headers.get(nombre);
     if (valor) headers[nombre] = valor;

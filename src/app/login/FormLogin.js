@@ -17,7 +17,7 @@ export default function FormLogin({ destino, expirada }) {
 
     try {
       const { usuario } = await pedir('auth/login', { method: 'POST', body: datos });
-      const inicio = usuario.rol === 'ADMIN' ? '/admin' : '/panel';
+      const inicio = { ADMIN: '/admin', ENCARGADO: '/panel', ALUMNO: '/mi-cancha' }[usuario.rol];
       // Navegación completa para que el servidor lea la cookie nueva.
       window.location.assign(destino ?? inicio);
     } catch (fallo) {
@@ -28,7 +28,14 @@ export default function FormLogin({ destino, expirada }) {
 
   return (
     <form onSubmit={enviar} method="post" className="mt-6 space-y-4">
-      <Campo etiqueta="Correo" name="email" type="email" autoComplete="username" required />
+      <Campo
+        etiqueta="Correo"
+        name="email"
+        type="email"
+        autoComplete="username"
+        placeholder="nombre.apellido@tecsup.edu.pe"
+        required
+      />
       <Campo
         etiqueta="Contraseña"
         name="password"

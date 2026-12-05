@@ -1,16 +1,18 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import Aviso from './Aviso';
 import FormReserva from './FormReserva';
 import ListaCanchas from './ListaCanchas';
 import PanelHorarios from './PanelHorarios';
 import VistaPlano from './VistaPlano';
 import { hoyEnLima } from '@/lib/fechas';
+import { duracionesPosibles } from '@/lib/turnos';
 import { useCanchas, useHorarios } from '@/lib/useDisponibilidad';
 
-// personal: sesión de encargado o admin, permite reservar al tocar un horario libre.
-export default function Tablero({ canchaInicial = null, personal = false }) {
+// modo: "publico" solo mira; "alumno" reserva para sí; "personal" reserva con el DNI.
+export default function Tablero({ canchaInicial = null, modo = 'publico', onReservada }) {
   const { datos: canchas, error, recargar } = useCanchas();
   const [seleccion, setSeleccion] = useState(canchaInicial);
   const [fecha, setFecha] = useState('');
@@ -46,7 +48,7 @@ export default function Tablero({ canchaInicial = null, personal = false }) {
         {error}
       </Aviso>
     ) : (
-      <div aria-busy="true" className="tarjeta text-niebla grid h-80 place-items-center text-sm">
+      <div aria-busy="true" className="tarjeta text-niebla grid h-80 place-items-center px-6 text-center text-sm">
         Cargando canchas… el servidor puede tardar un momento en despertar.
       </div>
     );
@@ -72,12 +74,12 @@ export default function Tablero({ canchaInicial = null, personal = false }) {
             onFecha={setFecha}
             horarios={horarios}
             onElegir={
-              personal
-                ? (elegido) => {
+              modo === 'publico'
+                ? undefined
+                : (elegido) => {
                     setExito(null);
                     setBloque(elegido);
                   }
-                : undefined
             }
           />
         ) : (
@@ -86,13 +88,20 @@ export default function Tablero({ canchaInicial = null, personal = false }) {
             Toca una cancha para ver a qué horas está libre.
           </div>
         )}
+        {cancha && modo === 'publico' ? (
+          <Link href="/mi-cancha" className="boton boton-oro mt-3 w-full">
+            Quiero reservar
+          </Link>
+        ) : null}
       </div>
 
       {bloque && cancha ? (
         <FormReserva
+          modo={modo}
           cancha={cancha}
           fecha={fecha}
-          bloque={bloque}
+          inicio={bloque.inicio}
+          opciones={duracionesPosibles(horarios.datos?.bloques ?? [], bloque.inicio)}
           onCerrar={() => {
             setBloque(null);
             horarios.recargar();
@@ -102,6 +111,7 @@ export default function Tablero({ canchaInicial = null, personal = false }) {
             setExito(mensaje);
             horarios.recargar();
             recargar();
+            onReservada?.();
           }}
         />
       ) : null}

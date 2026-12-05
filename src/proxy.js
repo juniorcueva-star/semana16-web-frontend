@@ -10,4 +10,4 @@ export function proxy(request) {
   return NextResponse.redirect(login);
 }
 
-export const config = { matcher: ['/panel/:path*', '/admin/:path*'] };
+export const config = { matcher: ['/mi-cancha/:path*', '/panel/:path*', '/admin/:path*'] };

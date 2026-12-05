@@ -30,7 +30,10 @@ export default async function PaginaCancha({ params }) {
   return (
     <>
       <Cabecera>
-        <EnlaceMenu href="/">Inicio</EnlaceMenu>
+        <EnlaceMenu href="/" className="max-sm:hidden">
+          Inicio
+        </EnlaceMenu>
+        <EnlaceMenu href="/registro">Registrarme</EnlaceMenu>
         <EnlaceMenu href="/login">Ingresar</EnlaceMenu>
       </Cabecera>
       <main className="mx-auto min-h-svh max-w-7xl px-5 pt-24">
