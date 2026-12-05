@@ -108,8 +108,8 @@ export default function Inicio() {
             <div className="animate-entra">
               <EstadoAhora />
             </div>
-            <h1 className="animate-entra mt-5 max-w-3xl text-6xl leading-[1] [animation-delay:0.12s] sm:text-7xl lg:text-8xl">
-              El partido empieza <span className="text-lima italic">aquí</span>
+            <h1 className="animate-entra mt-5 max-w-3xl text-7xl leading-[0.95] [animation-delay:0.12s] sm:text-8xl lg:text-[7rem]">
+              El partido empieza <span className="text-lima">aquí</span>
             </h1>
             <p className="animate-entra text-marfil/90 mt-5 max-w-lg text-xl [animation-delay:0.24s]">
               Mira en vivo qué cancha está libre, reserva en segundos y recoge tu balón.

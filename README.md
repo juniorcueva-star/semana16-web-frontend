@@ -4,7 +4,7 @@ Web para reservar 3 canchas (dos de grass y una de básquet), con plano 3D y con
 Backend: [semana16-web-backend](https://github.com/juniorcueva-star/semana16-web-backend).
 
 **Tecnologías:** Next.js 16 (App Router), React 19, Tailwind CSS 4, three.js con
-@react-three/fiber y drei, y Recharts. Tipografías: Marcellus (títulos) y Jost (texto).
+@react-three/fiber y drei, y Recharts. Tipografías: Big Shoulders (títulos) y Asap (texto).
 
 ## Instalación
 

@@ -89,7 +89,9 @@
   h2,
   h3 {
     font-family: var(--font-titulo);
-    font-weight: 400;
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
   }
   :focus-visible {
     outline: 2px solid var(--color-lima);
@@ -104,6 +106,11 @@
 }
 
 @layer components {
+  /* La letra de título siempre va gruesa y en mayúsculas. */
+  .font-titulo {
+    font-weight: 800;
+    text-transform: uppercase;
+  }
   /* Todos los botones miden al menos 44px de alto para usarlos con el dedo. */
   .boton {
     position: relative;

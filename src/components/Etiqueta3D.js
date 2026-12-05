@@ -25,8 +25,8 @@ function dibujar({ titulo, detalle, color, destacada }) {
     ctx.stroke();
 
     ctx.fillStyle = '#f5f2e8';
-    ctx.font = `64px ${fuente('--fuente-titulo')}`;
-    ctx.fillText(titulo, ANCHO / 2, 70, ANCHO - 60);
+    ctx.font = `800 74px ${fuente('--fuente-titulo')}`;
+    ctx.fillText(titulo.toUpperCase(), ANCHO / 2, 70, ANCHO - 60);
     ctx.fillStyle = color;
     ctx.font = `600 34px ${fuente('--fuente-texto')}`;
     ctx.fillText(detalle.toUpperCase(), ANCHO / 2, 128, ANCHO - 60);

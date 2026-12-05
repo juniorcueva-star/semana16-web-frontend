@@ -1,13 +1,14 @@
-import { Jost, Marcellus } from 'next/font/google';
+import { Asap, Big_Shoulders } from 'next/font/google';
 import { SITIO } from '@/lib/sitio';
 import './globals.css';
 
-const titulo = Marcellus({
+// Títulos como de marcador de estadio y texto deportivo fácil de leer.
+const titulo = Big_Shoulders({
   subsets: ['latin', 'latin-ext'],
-  weight: '400',
+  axes: ['opsz'],
   variable: '--fuente-titulo',
 });
-const texto = Jost({ subsets: ['latin', 'latin-ext'], variable: '--fuente-texto' });
+const texto = Asap({ subsets: ['latin', 'latin-ext'], variable: '--fuente-texto' });
 
 export const metadata = {
   metadataBase: new URL(SITIO.url),
