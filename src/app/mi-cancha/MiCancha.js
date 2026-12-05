@@ -1,22 +1,20 @@
 'use client';
 
+import Link from 'next/link';
 import { useCallback, useState } from 'react';
 import Aviso from '@/components/Aviso';
 import BotonCancelar from '@/components/BotonCancelar';
 import Tablero from '@/components/Tablero';
 import { pedir } from '@/lib/api';
-import { ahoraEnLima, aMinutos, fechaLarga } from '@/lib/fechas';
+import { fechaLarga } from '@/lib/fechas';
+import { cuando } from '@/lib/reservas';
 import { textoDuracion } from '@/lib/turnos';
 import { useAccion } from '@/lib/useAccion';
 import { useConsultaPeriodica } from '@/lib/useDisponibilidad';
 
 // Qué le pasa a una reserva, dicho en palabras sencillas.
 function situacion(r) {
-  const ahora = ahoraEnLima();
-  const termino =
-    r.fecha < ahora.fecha || (r.fecha === ahora.fecha && aMinutos(r.fin) <= ahora.minutos);
-  const empezo =
-    r.fecha < ahora.fecha || (r.fecha === ahora.fecha && aMinutos(r.inicio) <= ahora.minutos);
+  const { empezo, termino } = cuando(r);
   const debeBalon = Boolean(r.balonEntregadoEn && !r.balonDevueltoEn);
   const vigente = r.estado === 'CONFIRMADA' && (!termino || debeBalon);
 
@@ -38,7 +36,6 @@ export default function MiCancha({ nuevo }) {
 
   const conSituacion = datos?.map((r) => ({ ...r, ...situacion(r) })) ?? [];
   const proximas = conSituacion.filter((r) => r.vigente).reverse();
-  const anteriores = conSituacion.filter((r) => !r.vigente);
 
   return (
     <div className="space-y-8">
@@ -89,23 +86,9 @@ export default function MiCancha({ nuevo }) {
         <Tablero key={version} modo="alumno" onReservada={recargar} />
       </section>
 
-      {anteriores.length ? (
-        <details className="tarjeta p-4">
-          <summary className="flex min-h-11 cursor-pointer items-center">
-            Reservas anteriores y canceladas ({anteriores.length})
-          </summary>
-          <ul className="text-niebla divide-linea divide-y text-sm">
-            {anteriores.map((r) => (
-              <li key={r.id} className="flex flex-wrap justify-between gap-2 py-2">
-                <span className="first-letter:uppercase">
-                  {fechaLarga(r.fecha)} · {r.inicio} – {r.fin} · {r.cancha.nombre}
-                </span>
-                <span>{r.estado === 'CANCELADA' ? 'Cancelada' : 'Terminada'}</span>
-              </li>
-            ))}
-          </ul>
-        </details>
-      ) : null}
+      <Link href="/mi-cancha/historial" className="boton boton-linea">
+        Ver todo mi historial
+      </Link>
     </div>
   );
 }

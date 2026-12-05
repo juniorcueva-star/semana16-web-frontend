@@ -81,7 +81,9 @@ export default function Hoy() {
       {!datos && !error ? <p className="text-niebla animate-pulse text-sm">Cargando…</p> : null}
       {visibles?.length === 0 ? (
         <p className="tarjeta text-niebla p-6 text-sm">
-          {buscado ? 'No encontré ese DNI o nombre hoy.' : 'Hoy todavía no hay reservas.'}
+          {buscado
+            ? 'No encontré ese DNI o nombre hoy. Para ver otros días usa “Buscar por DNI”.'
+            : 'Hoy todavía no hay reservas.'}
         </p>
       ) : null}
 

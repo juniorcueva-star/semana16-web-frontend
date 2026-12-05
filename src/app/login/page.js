@@ -7,7 +7,7 @@ import portada from '../../../public/portada.jpg';
 export const metadata = { title: 'Ingresar', robots: { index: false } };
 
 // Solo se aceptan destinos internos conocidos (evita redirecciones a otros sitios).
-const DESTINOS = ['/mi-cancha', '/panel', '/panel/reservar', '/panel/reservas', '/admin'];
+const DESTINOS = ['/mi-cancha', '/panel', '/panel/alumno', '/panel/reservar', '/panel/reservas', '/admin'];
 
 export default async function PaginaLogin({ searchParams }) {
   const { destino, expirada } = await searchParams;

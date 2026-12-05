@@ -30,9 +30,12 @@ npm run dev
 | `/registro` | público | cuenta de alumno en 3 pasos |
 | `/login` | público | ingreso de alumnos y personal |
 | `/mi-cancha` | alumno | reservar, ver y cancelar su reserva |
+| `/mi-cancha/historial` | alumno | todas sus reservas con detalles |
+| `/mi-cancha/datos` | alumno | sus datos y la foto de su DNI |
 | `/panel` | encargado y admin | reservas de hoy y entrega del balón |
+| `/panel/alumno` | encargado y admin | buscar por DNI: datos, foto, balón e historial del alumno |
 | `/panel/reservar` | encargado y admin | reservar con el DNI del alumno |
-| `/panel/reservas` | encargado y admin | historial por fechas y cancha |
+| `/panel/reservas` | encargado y admin | historial de cada cancha, con resumen |
 | `/admin` | admin | estadísticas, CSV, canchas y nuevos encargados |
 
 El público solo ve horas libres u ocupadas, nunca nombres ni DNI.

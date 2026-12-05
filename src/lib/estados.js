@@ -4,7 +4,7 @@ import { ahoraEnLima, aMinutos } from './fechas';
 export const ESTADOS_CANCHA = {
   libre: { texto: 'Libre ahora', color: '#3ecf7c' },
   reservada: { texto: 'Reservada', color: '#e5645c' },
-  cerrada: { texto: 'Cerrado', color: '#8a918c' },
+  cerrada: { texto: 'Cerrado ahora', color: '#8a918c' },
   cargando: { texto: 'Consultando…', color: '#d6b36a' },
 };
 

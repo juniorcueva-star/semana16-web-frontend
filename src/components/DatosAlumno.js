@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useState } from 'react';
 import Dialogo from './Dialogo';
 import { nombreCiclo } from '@/lib/turnos';
@@ -31,6 +32,9 @@ export default function DatosAlumno({ alumno }) {
         ) : (
           <span className="text-niebla flex min-h-11 items-center">Sin foto del DNI</span>
         )}
+        <Link href={`/panel/alumno?id=${alumno.id}`} className="text-oro flex min-h-11 items-center underline">
+          Ver su historial
+        </Link>
       </div>
 
       {viendo ? (

@@ -1,85 +1,26 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import AccionesReserva from '@/components/AccionesReserva';
 import Aviso from '@/components/Aviso';
-import BotonCancelar from '@/components/BotonCancelar';
 import DatosAlumno from '@/components/DatosAlumno';
+import FichaReserva from '@/components/FichaReserva';
+import Resumen from '@/components/Resumen';
 import { pedir } from '@/lib/api';
-import { fechaLarga, horaDe, hoyEnLima, sumarDias } from '@/lib/fechas';
-import { textoDuracion } from '@/lib/turnos';
+import { fechaLarga, hoyEnLima, sumarDias } from '@/lib/fechas';
 import { useAccion } from '@/lib/useAccion';
 
-function Balon({ reserva }) {
-  if (!reserva.balonEntregadoEn) return <span className="text-niebla">No se entregó</span>;
-  return (
-    <>
-      Entregado {horaDe(reserva.balonEntregadoEn)} ·{' '}
-      {reserva.balonDevueltoEn ? (
-        <span className="text-libre">devuelto {horaDe(reserva.balonDevueltoEn)}</span>
-      ) : (
-        <span className="text-reservada">sin devolver</span>
-      )}
-    </>
-  );
-}
-
-function Ficha({ reserva, ocupada, enviar }) {
-  const confirmada = reserva.estado === 'CONFIRMADA';
-  const porDevolver = reserva.balonEntregadoEn && !reserva.balonDevueltoEn;
-  const sePuedeCancelar = confirmada && !reserva.balonEntregadoEn && reserva.fecha >= hoyEnLima();
-
-  return (
-    <li className="tarjeta space-y-2 p-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <p className="text-2xl tabular-nums">
-          {reserva.inicio} – {reserva.fin}
-        </p>
-        <p className={`text-xs tracking-widest uppercase ${confirmada ? 'text-libre' : 'text-reservada'}`}>
-          {confirmada ? 'Confirmada' : 'Cancelada'}
-        </p>
-      </div>
-      <p className="etiqueta">
-        {reserva.cancha.nombre} · {textoDuracion(reserva.duracion)}
-      </p>
-      <DatosAlumno alumno={reserva.alumno} />
-      <p className="text-sm">
-        Balón: <Balon reserva={reserva} />
-      </p>
-      <p className="text-niebla text-xs">
-        Reservó: {reserva.registradaPor} · {new Date(reserva.createdAt).toLocaleDateString('es-PE', { timeZone: 'America/Lima' })}{' '}
-        {horaDe(reserva.createdAt)}
-      </p>
-      <div className="flex flex-wrap gap-2">
-        {porDevolver ? (
-          <button
-            type="button"
-            className="boton boton-oro"
-            disabled={ocupada}
-            onClick={() => enviar(reserva.id, `reservations/${reserva.id}/ball`, { devuelto: true })}
-          >
-            Devolvió el balón
-          </button>
-        ) : null}
-        {sePuedeCancelar ? (
-          <BotonCancelar
-            ocupada={ocupada}
-            onCancelar={() => enviar(reserva.id, `reservations/${reserva.id}/cancel`)}
-          />
-        ) : null}
-      </div>
-    </li>
-  );
-}
+const DESDE_SIEMPRE = '2020-01-01';
 
 export default function Historial() {
-  const [filtro, setFiltro] = useState({ desde: '', hasta: '', courtId: '' });
+  const [filtro, setFiltro] = useState(null);
   const [canchas, setCanchas] = useState([]);
   const [reservas, setReservas] = useState(null);
   const [error, setError] = useState(null);
 
   // Por defecto: desde hace un mes (incluye las que vienen).
   useEffect(() => {
-    setFiltro((f) => ({ ...f, desde: sumarDias(hoyEnLima(), -30) }));
+    setFiltro({ desde: sumarDias(hoyEnLima(), -30), hasta: '', courtId: '' });
     pedir('courts')
       .then((d) => setCanchas(d.canchas))
       .catch((e) => setError(e.message));
@@ -87,7 +28,13 @@ export default function Historial() {
 
   const cargar = useCallback(
     async (signal) => {
-      const consulta = new URLSearchParams(Object.entries(filtro).filter(([, v]) => v));
+      if (!filtro) return;
+      const { desde, hasta, courtId } = filtro;
+      const consulta = new URLSearchParams({
+        desde: desde || DESDE_SIEMPRE,
+        ...(hasta && { hasta }),
+        ...(courtId && { courtId }),
+      });
       try {
         const datos = await pedir(`reservations?${consulta}`, { signal });
         setReservas(datos.reservas);
@@ -100,43 +47,54 @@ export default function Historial() {
   );
 
   useEffect(() => {
-    if (!filtro.desde && !filtro.hasta) return undefined;
     const control = new AbortController();
     setReservas(null);
     cargar(control.signal);
     return () => control.abort();
-  }, [filtro, cargar]);
+  }, [cargar]);
 
   const accion = useAccion(cargar);
   const fechas = [...new Set(reservas?.map((r) => r.fecha))];
-  const cambiar = (campo) => (e) => setFiltro({ ...filtro, [campo]: e.target.value });
+  const cambiar = (campo, valor) => setFiltro({ ...filtro, [campo]: valor });
+
+  if (!filtro) return null;
 
   return (
     <div className="mt-5 space-y-5">
-      <div className="grid gap-3 sm:max-w-2xl sm:grid-cols-3">
-        <label>
-          <span className="text-niebla mb-1 block text-xs">Desde</span>
-          <input type="date" className="campo" value={filtro.desde} onChange={cambiar('desde')} />
-        </label>
-        <label>
-          <span className="text-niebla mb-1 block text-xs">Hasta</span>
-          <input type="date" className="campo" value={filtro.hasta} onChange={cambiar('hasta')} />
-        </label>
-        <label>
-          <span className="text-niebla mb-1 block text-xs">Cancha</span>
-          <select className="campo" value={filtro.courtId} onChange={cambiar('courtId')}>
-            <option value="">Todas</option>
-            {canchas.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.nombre}
-              </option>
-            ))}
-          </select>
-        </label>
+      <div role="group" aria-label="Cancha" className="flex flex-wrap gap-2">
+        {[{ id: '', nombre: 'Todas' }, ...canchas].map((c) => {
+          const elegida = String(c.id) === filtro.courtId;
+          return (
+            <button
+              key={c.id}
+              type="button"
+              aria-pressed={elegida}
+              className={`boton ${elegida ? 'boton-oro' : 'boton-linea'}`}
+              onClick={() => cambiar('courtId', String(c.id))}
+            >
+              {c.nombre}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="grid gap-3 sm:max-w-md sm:grid-cols-2">
+        {['desde', 'hasta'].map((campo) => (
+          <label key={campo}>
+            <span className="text-niebla mb-1 block text-xs capitalize">{campo}</span>
+            <input
+              type="date"
+              className="campo"
+              value={filtro[campo]}
+              onChange={(e) => cambiar(campo, e.target.value)}
+            />
+          </label>
+        ))}
       </div>
 
       {error || accion.error ? <Aviso>{accion.error ?? error}</Aviso> : null}
       {!reservas && !error ? <p className="text-niebla animate-pulse text-sm">Cargando…</p> : null}
+      {reservas ? <Resumen reservas={reservas} /> : null}
       {reservas?.length === 0 ? (
         <p className="tarjeta text-niebla p-6 text-sm">No hay reservas en esas fechas.</p>
       ) : null}
@@ -151,7 +109,19 @@ export default function Historial() {
             {reservas
               .filter((r) => r.fecha === fecha)
               .map((r) => (
-                <Ficha key={r.id} reserva={r} ocupada={accion.ocupada === r.id} enviar={accion.enviar} />
+                <FichaReserva
+                  key={r.id}
+                  reserva={r}
+                  acciones={
+                    <AccionesReserva
+                      reserva={r}
+                      ocupada={accion.ocupada === r.id}
+                      enviar={accion.enviar}
+                    />
+                  }
+                >
+                  <DatosAlumno alumno={r.alumno} />
+                </FichaReserva>
               ))}
           </ul>
         </section>

@@ -12,14 +12,15 @@ export default async function ZonaPrivada({ children, soloAdmin = false }) {
 
   return (
     <>
-      <Cabecera>
+      <Cabecera flotante={false}>
         <EnlaceMenu href="/panel">Hoy</EnlaceMenu>
+        <EnlaceMenu href="/panel/alumno">Buscar DNI</EnlaceMenu>
         <EnlaceMenu href="/panel/reservar">Reservar</EnlaceMenu>
         <EnlaceMenu href="/panel/reservas">Historial</EnlaceMenu>
         {usuario.rol === 'ADMIN' ? <EnlaceMenu href="/admin">Admin</EnlaceMenu> : null}
         <BotonSalir />
       </Cabecera>
-      <main className="mx-auto min-h-svh max-w-7xl px-5 pt-32 sm:pt-24">
+      <main className="mx-auto min-h-svh max-w-7xl px-5 pt-6 pb-16">
         <p className="text-niebla mb-1 text-sm">Hola, {usuario.nombres}</p>
         {children}
       </main>

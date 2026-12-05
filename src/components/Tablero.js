@@ -7,7 +7,7 @@ import FormReserva from './FormReserva';
 import ListaCanchas from './ListaCanchas';
 import PanelHorarios from './PanelHorarios';
 import VistaPlano from './VistaPlano';
-import { hoyEnLima } from '@/lib/fechas';
+import { ahoraEnLima, sumarDias } from '@/lib/fechas';
 import { duracionesPosibles } from '@/lib/turnos';
 import { useCanchas, useHorarios } from '@/lib/useDisponibilidad';
 
@@ -22,7 +22,11 @@ export default function Tablero({ canchaInicial = null, modo = 'publico', onRese
   const [exito, setExito] = useState(null);
 
   // La fecha se calcula en el navegador para no mezclarla con la del servidor.
-  useEffect(() => setFecha(hoyEnLima()), []);
+  useEffect(() => {
+    const { fecha: hoy, minutos } = ahoraEnLima();
+    // Después de las 18:00 ya no queda nada hoy: se abre el día siguiente.
+    setFecha(minutos >= 18 * 60 ? sumarDias(hoy, 1) : hoy);
+  }, []);
 
   const cancha = canchas?.find((c) => c.id === seleccion);
 
