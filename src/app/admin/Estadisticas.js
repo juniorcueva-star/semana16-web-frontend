@@ -43,7 +43,7 @@ export default function Estadisticas() {
             />
           </label>
         ))}
-        <a href={`/api/admin/report.csv${consulta}`} download className="boton boton-oro">
+        <a href={`/api/admin/report.csv${consulta}`} download className="boton boton-lima">
           Descargar CSV
         </a>
       </div>
@@ -60,7 +60,7 @@ export default function Estadisticas() {
             ].map(([nombre, valor]) => (
               <div key={nombre} className="tarjeta p-4">
                 <dt className="text-niebla text-xs">{nombre}</dt>
-                <dd className="text-oro mt-1 text-4xl font-light tabular-nums">{valor}</dd>
+                <dd className="text-lima mt-1 text-4xl font-light tabular-nums">{valor}</dd>
               </div>
             ))}
           </dl>

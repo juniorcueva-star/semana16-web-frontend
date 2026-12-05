@@ -9,14 +9,14 @@ function Casilla({ numero, marcado, hora, textoPendiente, textoHecho, ...props }
       type="button"
       aria-pressed={marcado}
       className={`flex min-h-16 flex-1 items-center gap-3 rounded-xl border px-3 text-left text-sm ${
-        marcado ? 'border-libre bg-libre/15' : 'border-oro/50 hover:bg-oro/10 disabled:opacity-40'
+        marcado ? 'border-libre bg-libre/15' : 'border-lima/50 hover:bg-lima/10 disabled:opacity-40'
       }`}
       {...props}
     >
       <span
         aria-hidden
         className={`grid size-8 shrink-0 place-items-center rounded-lg border text-lg ${
-          marcado ? 'border-libre bg-libre text-noche' : 'border-oro text-oro'
+          marcado ? 'border-libre bg-libre text-noche' : 'border-lima text-lima'
         }`}
       >
         {marcado ? '✓' : numero}

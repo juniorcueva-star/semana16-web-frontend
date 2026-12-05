@@ -13,7 +13,7 @@ export function estadoDe(r) {
   const { empezo, termino } = cuando(r);
   if (termino) return { texto: 'Terminada', clase: 'text-cerrado' };
   if (empezo) return { texto: 'Es ahora', clase: 'text-libre' };
-  return { texto: 'Por venir', clase: 'text-oro' };
+  return { texto: 'Por venir', clase: 'text-lima' };
 }
 
 // Cuentas para el resumen de un historial.

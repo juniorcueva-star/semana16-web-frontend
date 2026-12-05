@@ -14,7 +14,7 @@ export default function ListaCanchas({ canchas, seleccion, onSeleccionar }) {
               aria-pressed={activa}
               onClick={() => onSeleccionar(cancha.id)}
               className={`tarjeta flex min-h-11 w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors ${
-                activa ? 'border-oro' : 'hover:border-oro/50'
+                activa ? 'border-lima' : 'hover:border-lima/50'
               }`}
             >
               <span>

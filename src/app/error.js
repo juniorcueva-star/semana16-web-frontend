@@ -7,7 +7,7 @@ export default function ErrorDePagina({ reset }) {
         <p className="etiqueta">Ups</p>
         <h1 className="mt-3 text-4xl">Algo no salió bien</h1>
         <p className="text-niebla mt-3">Puede que el servidor esté despertando.</p>
-        <button type="button" className="boton boton-oro mt-6" onClick={reset}>
+        <button type="button" className="boton boton-lima mt-6" onClick={reset}>
           Reintentar
         </button>
       </div>

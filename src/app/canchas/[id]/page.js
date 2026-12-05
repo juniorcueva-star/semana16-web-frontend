@@ -3,6 +3,10 @@ import Cabecera, { EnlaceMenu } from '@/components/Cabecera';
 import Pie from '@/components/Pie';
 import Tablero from '@/components/Tablero';
 import { obtenerCanchas } from '@/lib/servidor';
+import Banner from '@/components/Banner';
+import { FOTOS } from '@/lib/fotos';
+
+const FOTO_DE = { 2: FOTOS.jugadores, 3: FOTOS.basquet };
 
 async function buscar(params) {
   const { id } = await params;
@@ -37,8 +41,9 @@ export default async function PaginaCancha({ params }) {
         <EnlaceMenu href="/login">Ingresar</EnlaceMenu>
       </Cabecera>
       <main className="mx-auto min-h-svh max-w-7xl px-5 pt-24">
-        <p className="etiqueta">Disponibilidad</p>
-        <h1 className="mt-2 mb-6 text-4xl">{nombre}</h1>
+        <Banner foto={FOTO_DE[id] ?? FOTOS.cancha} etiqueta="Disponibilidad" titulo={nombre}>
+          <p>Mira las horas libres y entra con tu cuenta para reservar.</p>
+        </Banner>
         <Tablero key={id} canchaInicial={id} />
       </main>
       <Pie />

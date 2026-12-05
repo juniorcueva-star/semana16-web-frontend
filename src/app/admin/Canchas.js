@@ -57,7 +57,7 @@ function FilaCancha({ cancha }) {
       <label className="flex min-h-11 items-center gap-3 text-sm">
         <input
           type="checkbox"
-          className="accent-oro size-5"
+          className="accent-lima size-5"
           checked={datos.activa}
           onChange={(e) => setDatos({ ...datos, activa: e.target.checked })}
         />

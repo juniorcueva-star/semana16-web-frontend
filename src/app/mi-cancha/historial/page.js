@@ -1,12 +1,15 @@
 import MiHistorial from './MiHistorial';
+import Banner from '@/components/Banner';
+import { FOTOS } from '@/lib/fotos';
 
 export const metadata = { title: 'Mi historial' };
 
 export default function PaginaMiHistorial() {
   return (
     <>
-      <h1 className="text-4xl">Mi historial</h1>
-      <p className="text-niebla mt-1 mb-5 text-sm">Todas tus reservas, de la más nueva a la más antigua.</p>
+      <Banner foto={FOTOS.basquet} etiqueta="Tus partidos" titulo="Mi historial" posicion="object-[center_30%]">
+        <p>Todas tus reservas, de la más nueva a la más antigua.</p>
+      </Banner>
       <MiHistorial />
     </>
   );

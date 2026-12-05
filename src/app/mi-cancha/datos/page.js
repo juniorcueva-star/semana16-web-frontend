@@ -1,11 +1,15 @@
 import MisDatos from './MisDatos';
+import Banner from '@/components/Banner';
+import { FOTOS } from '@/lib/fotos';
 
 export const metadata = { title: 'Mis datos' };
 
 export default function PaginaMisDatos() {
   return (
     <>
-      <h1 className="mb-5 text-4xl">Mis datos</h1>
+      <Banner foto={FOTOS.jugadores} etiqueta="Tu ficha" titulo="Mis datos">
+        <p>Así te ve el encargado cuando llegas con tu DNI.</p>
+      </Banner>
       <MisDatos />
     </>
   );

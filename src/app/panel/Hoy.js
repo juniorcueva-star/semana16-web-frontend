@@ -15,7 +15,7 @@ function momento(reserva) {
   const { minutos } = ahoraEnLima();
   if (aMinutos(reserva.fin) <= minutos) return { texto: 'Ya terminó', clase: 'text-cerrado' };
   if (aMinutos(reserva.inicio) <= minutos) return { texto: 'Es ahora', clase: 'text-libre' };
-  return { texto: 'Más tarde', clase: 'text-oro' };
+  return { texto: 'Más tarde', clase: 'text-lima' };
 }
 
 function Turno({ reserva, ocupada, enviar }) {
@@ -51,6 +51,28 @@ function Turno({ reserva, ocupada, enviar }) {
   );
 }
 
+// Cómo va el día, de un vistazo.
+function Cifras({ reservas }) {
+  const prestados = reservas.filter((r) => r.balonEntregadoEn && !r.balonDevueltoEn).length;
+  const cifras = [
+    ['Reservas de hoy', reservas.length],
+    ['Esperan balón', reservas.filter((r) => !r.balonEntregadoEn).length],
+    ['Balones prestados', prestados],
+    ['Balones devueltos', reservas.filter((r) => r.balonDevueltoEn).length],
+  ];
+
+  return (
+    <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      {cifras.map(([nombre, valor]) => (
+        <div key={nombre} className="tarjeta-perla animate-entra flex flex-col-reverse p-4">
+          <dt className="text-musgo text-sm">{nombre}</dt>
+          <dd className="text-4xl font-semibold tabular-nums">{valor}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 export default function Hoy() {
   const [busqueda, setBusqueda] = useState('');
   const consultar = useCallback(async (signal) => {
@@ -67,7 +89,8 @@ export default function Hoy() {
 
   return (
     <div className="space-y-4">
-      <p className="text-niebla text-sm first-letter:uppercase">{fechaLarga(hoyEnLima())}</p>
+      <p className="text-niebla first-letter:uppercase">{fechaLarga(hoyEnLima())}</p>
+      {datos ? <Cifras reservas={datos} /> : null}
       <input
         type="search"
         className="campo sm:max-w-sm"

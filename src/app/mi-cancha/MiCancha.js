@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useCallback, useState } from 'react';
 import Aviso from '@/components/Aviso';
 import BotonCancelar from '@/components/BotonCancelar';
+import Resumen from '@/components/Resumen';
 import Tablero from '@/components/Tablero';
 import { pedir } from '@/lib/api';
 import { fechaLarga } from '@/lib/fechas';
@@ -41,13 +42,14 @@ export default function MiCancha({ nuevo }) {
     <div className="space-y-8">
       {nuevo ? <Aviso tipo="exito">Tu cuenta quedó creada. Ya puedes reservar.</Aviso> : null}
       {error || accion.error ? <Aviso>{accion.error ?? error}</Aviso> : null}
+      {datos?.length ? <Resumen reservas={datos} /> : null}
 
       {proximas.length ? (
         <section>
-          <h1 className="mb-3 text-3xl">Mi reserva</h1>
+          <h2 className="mb-3 text-3xl">Mi reserva</h2>
           <ul className="grid gap-3 md:grid-cols-2">
             {proximas.map((r) => (
-              <li key={r.id} className="tarjeta border-oro/60 space-y-2 p-5">
+              <li key={r.id} className="tarjeta border-lima/60 space-y-2 p-5">
                 <p className="etiqueta">
                   {r.cancha.nombre} · {textoDuracion(r.duracion)}
                 </p>

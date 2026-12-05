@@ -69,7 +69,7 @@ export default function Historial() {
               key={c.id}
               type="button"
               aria-pressed={elegida}
-              className={`boton ${elegida ? 'boton-oro' : 'boton-linea'}`}
+              className={`boton ${elegida ? 'boton-lima' : 'boton-linea'}`}
               onClick={() => cambiar('courtId', String(c.id))}
             >
               {c.nombre}
@@ -99,7 +99,7 @@ export default function Historial() {
         <p className="tarjeta text-niebla p-6 text-sm">No hay reservas en esas fechas.</p>
       ) : null}
       {reservas?.length === 500 ? (
-        <p className="text-oro text-sm">Se muestran 500 reservas. Acorta las fechas para ver el resto.</p>
+        <p className="text-lima text-sm">Se muestran 500 reservas. Acorta las fechas para ver el resto.</p>
       ) : null}
 
       {fechas.map((fecha) => (

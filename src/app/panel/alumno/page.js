@@ -1,4 +1,6 @@
 import BuscarAlumno from './BuscarAlumno';
+import Banner from '@/components/Banner';
+import { FOTOS } from '@/lib/fotos';
 
 export const metadata = { title: 'Buscar por DNI' };
 
@@ -9,10 +11,9 @@ export default async function PaginaAlumno({ searchParams }) {
 
   return (
     <>
-      <h1 className="text-4xl">Buscar alumno por DNI</h1>
-      <p className="mt-2 mb-5 text-sm">
-        Pide su DNI, escribe los 8 números y revisa su foto, su reserva y su historial.
-      </p>
+      <Banner foto={FOTOS.portada} etiqueta="Mostrador" titulo="Buscar alumno por DNI" posicion="object-[70%_center]">
+        <p>Pide su DNI, escribe los 8 números y revisa su foto, su reserva y su historial.</p>
+      </Banner>
       <BuscarAlumno key={inicial} inicial={inicial} />
     </>
   );

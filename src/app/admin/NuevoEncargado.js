@@ -57,7 +57,7 @@ export default function NuevoEncargado() {
         />
         <div className="space-y-3 md:col-span-3">
           {mensaje ? <Aviso tipo={mensaje.tipo}>{mensaje.texto}</Aviso> : null}
-          <button type="submit" className="boton boton-oro w-full sm:w-auto" disabled={enviando}>
+          <button type="submit" className="boton boton-lima w-full sm:w-auto" disabled={enviando}>
             Crear encargado
           </button>
         </div>

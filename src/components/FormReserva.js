@@ -118,7 +118,7 @@ export default function FormReserva({ modo, cancha, fecha, inicio, opciones, onC
                   aria-pressed={duracion === o.minutos}
                   onClick={() => setDuracion(o.minutos)}
                   className={`min-h-16 rounded-xl border px-2 py-2 ${
-                    duracion === o.minutos ? 'border-oro bg-oro text-noche' : 'border-linea'
+                    duracion === o.minutos ? 'border-lima bg-lima text-noche' : 'border-linea'
                   }`}
                 >
                   <span className="block">{o.texto}</span>
@@ -154,7 +154,7 @@ export default function FormReserva({ modo, cancha, fecha, inicio, opciones, onC
             ) : null}
             {faltanDatos ? (
               <>
-                <p className="text-oro text-sm">Alumno nuevo: completa sus datos.</p>
+                <p className="text-lima text-sm">Alumno nuevo: completa sus datos.</p>
                 <Campo etiqueta="Nombres" maxLength={60} {...campo('nombres')} />
                 <Campo etiqueta="Apellidos" maxLength={60} {...campo('apellidos')} />
                 <Campo etiqueta="Celular" inputMode="numeric" maxLength={9} {...campo('celular', true)} />
@@ -175,7 +175,7 @@ export default function FormReserva({ modo, cancha, fecha, inicio, opciones, onC
           <button type="button" className="boton boton-linea flex-1" onClick={onCerrar}>
             Cerrar
           </button>
-          <button type="submit" className="boton boton-oro flex-1" disabled={enviando || !opciones.length}>
+          <button type="submit" className="boton boton-lima flex-1" disabled={enviando || !opciones.length}>
             {enviando ? 'Guardando…' : 'Reservar'}
           </button>
         </div>

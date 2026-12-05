@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation';
+import Marquesina from './Marquesina';
 import BotonSalir from './BotonSalir';
 import Cabecera, { EnlaceMenu } from './Cabecera';
 import { obtenerUsuario } from '@/lib/servidor';
@@ -21,9 +22,10 @@ export default async function ZonaPrivada({ children, soloAdmin = false }) {
         <BotonSalir />
       </Cabecera>
       <main className="mx-auto min-h-svh max-w-7xl px-5 pt-6 pb-16">
-        <p className="text-niebla mb-1 text-sm">Hola, {usuario.nombres}</p>
+        <p className="text-niebla mb-3">Hola, {usuario.nombres}</p>
         {children}
       </main>
+      <Marquesina />
     </>
   );
 }

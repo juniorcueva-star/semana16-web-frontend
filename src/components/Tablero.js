@@ -93,7 +93,7 @@ export default function Tablero({ canchaInicial = null, modo = 'publico', onRese
           </div>
         )}
         {cancha && modo === 'publico' ? (
-          <Link href="/mi-cancha" className="boton boton-oro mt-3 w-full">
+          <Link href="/mi-cancha" className="boton boton-lima mt-3 w-full">
             Quiero reservar
           </Link>
         ) : null}

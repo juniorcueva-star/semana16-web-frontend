@@ -21,18 +21,18 @@ export default function DatosAlumno({ alumno }) {
       ) : null}
       <div className="flex flex-wrap gap-x-5">
         {alumno.celular ? (
-          <a href={`tel:${alumno.celular}`} className="text-oro flex min-h-11 items-center underline">
+          <a href={`tel:${alumno.celular}`} className="text-lima flex min-h-11 items-center underline">
             Celular {alumno.celular}
           </a>
         ) : null}
         {alumno.tieneFoto ? (
-          <button type="button" className="text-oro min-h-11 underline" onClick={() => setViendo(true)}>
+          <button type="button" className="text-lima min-h-11 underline" onClick={() => setViendo(true)}>
             Ver foto del DNI
           </button>
         ) : (
           <span className="text-niebla flex min-h-11 items-center">Sin foto del DNI</span>
         )}
-        <Link href={`/panel/alumno?id=${alumno.id}`} className="text-oro flex min-h-11 items-center underline">
+        <Link href={`/panel/alumno?id=${alumno.id}`} className="text-lima flex min-h-11 items-center underline">
           Ver su historial
         </Link>
       </div>
@@ -43,7 +43,7 @@ export default function DatosAlumno({ alumno }) {
           {/* La imagen llega con la sesión del personal; no es pública. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`/api/students/${alumno.id}/photo`} alt={`DNI de ${nombre}`} className="w-full rounded-xl" />
-          <button type="button" className="boton boton-oro mt-4 w-full" onClick={() => setViendo(false)}>
+          <button type="button" className="boton boton-lima mt-4 w-full" onClick={() => setViendo(false)}>
             Cerrar
           </button>
         </Dialogo>

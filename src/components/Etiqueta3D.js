@@ -21,17 +21,17 @@ function dibujar({ titulo, detalle, color, destacada }) {
     ctx.fillStyle = 'rgba(7, 13, 10, 0.88)';
     ctx.fill();
     ctx.lineWidth = destacada ? 8 : 3;
-    ctx.strokeStyle = destacada ? '#d6b36a' : '#44594c';
+    ctx.strokeStyle = destacada ? '#c6f36b' : '#2c5944';
     ctx.stroke();
 
-    ctx.fillStyle = '#f2ede0';
+    ctx.fillStyle = '#f5f2e8';
     ctx.font = `64px ${fuente('--fuente-titulo')}`;
     ctx.fillText(titulo, ANCHO / 2, 70, ANCHO - 60);
     ctx.fillStyle = color;
     ctx.font = `600 34px ${fuente('--fuente-texto')}`;
     ctx.fillText(detalle.toUpperCase(), ANCHO / 2, 128, ANCHO - 60);
   } else {
-    ctx.fillStyle = '#f2ede0';
+    ctx.fillStyle = '#f5f2e8';
     ctx.font = `600 42px ${fuente('--fuente-texto')}`;
     ctx.fillText(titulo.toUpperCase(), ANCHO / 2, ALTO / 2, ANCHO - 20);
   }

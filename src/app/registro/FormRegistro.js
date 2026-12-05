@@ -119,7 +119,7 @@ export default function FormRegistro() {
             key={nombre}
             aria-current={i === paso ? 'step' : undefined}
             className={`flex-1 border-t-2 pt-2 text-xs ${
-              i <= paso ? 'border-oro text-marfil' : 'border-linea text-niebla'
+              i <= paso ? 'border-lima text-marfil' : 'border-linea text-niebla'
             }`}
           >
             {i + 1}. {nombre}
@@ -156,12 +156,12 @@ export default function FormRegistro() {
         <>
           <div>
             <span className="text-niebla mb-1 block text-xs tracking-wide">Foto de tu DNI</span>
-            <label className="border-oro/50 hover:bg-oro/10 flex min-h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed p-3 text-center text-sm focus-within:outline-2 focus-within:outline-offset-2">
+            <label className="border-lima/50 hover:bg-lima/10 flex min-h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed p-3 text-center text-sm focus-within:outline-2 focus-within:outline-offset-2">
               {datos.fotoDni ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={datos.fotoDni} alt="Tu DNI" className="max-h-48 rounded-lg" />
               ) : null}
-              <span className="text-oro">
+              <span className="text-lima">
                 {datos.fotoDni ? 'Cambiar foto' : 'Toca aquí para tomar o subir la foto'}
               </span>
               <input type="file" accept="image/*" className="sr-only" onChange={elegirFoto} />
@@ -170,9 +170,9 @@ export default function FormRegistro() {
             <p className="text-niebla mt-1 text-xs">Solo la ven los encargados y el administrador.</p>
           </div>
 
-          <div className="border-oro/40 rounded-xl border p-4">
+          <div className="border-lima/40 rounded-xl border p-4">
             <p className="text-niebla text-xs">Entrarás con este correo (anótalo):</p>
-            <p className="text-oro mt-1 text-lg break-all">{correo}</p>
+            <p className="text-lima mt-1 text-lg break-all">{correo}</p>
           </div>
 
           <Campo etiqueta="Crea tu contraseña (letras y números)" type="password" autoComplete="new-password" {...campo('password')} />
@@ -196,7 +196,7 @@ export default function FormRegistro() {
             Atrás
           </button>
         ) : null}
-        <button type="submit" className="boton boton-oro flex-1" disabled={enviando}>
+        <button type="submit" className="boton boton-lima flex-1" disabled={enviando}>
           {paso < PASOS.length - 1 ? 'Siguiente' : enviando ? 'Creando…' : 'Crear cuenta'}
         </button>
       </div>

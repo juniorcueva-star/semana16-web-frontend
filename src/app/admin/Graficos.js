@@ -12,12 +12,12 @@ import {
   YAxis,
 } from 'recharts';
 
-const ORO = '#d6b36a';
-const VERDE = '#3ecf7c';
+const LIMA = '#c6f36b';
+const VERDE = '#4ee08a';
 
-const eje = { stroke: '#a9b4a8', fontSize: 12, tickLine: false };
+const eje = { stroke: '#bcd0c1', fontSize: 12, tickLine: false };
 const globo = {
-  contentStyle: { background: '#0d1a14', border: '1px solid #2a3d31', borderRadius: 12 },
+  contentStyle: { background: '#08231a', border: '1px solid #2c5944', borderRadius: 12 },
   cursor: { fill: 'rgba(214,179,106,0.08)' },
 };
 
@@ -41,17 +41,17 @@ export default function Graficos({ datos }) {
     <div className="grid gap-4 lg:grid-cols-2">
       <Grafico titulo="Reservas por cancha">
         <BarChart data={datos.porCancha} margin={marco}>
-          <CartesianGrid stroke="#2a3d31" vertical={false} />
+          <CartesianGrid stroke="#2c5944" vertical={false} />
           <XAxis dataKey="nombre" {...eje} />
           <YAxis allowDecimals={false} {...eje} />
           <Tooltip {...globo} />
-          <Bar dataKey="total" name="Reservas" fill={ORO} radius={[8, 8, 0, 0]} />
+          <Bar dataKey="total" name="Reservas" fill={LIMA} radius={[8, 8, 0, 0]} />
         </BarChart>
       </Grafico>
 
       <Grafico titulo="Reservas por hora">
         <BarChart data={datos.porHora} margin={marco}>
-          <CartesianGrid stroke="#2a3d31" vertical={false} />
+          <CartesianGrid stroke="#2c5944" vertical={false} />
           <XAxis dataKey="hora" {...eje} />
           <YAxis allowDecimals={false} {...eje} />
           <Tooltip {...globo} />
@@ -61,11 +61,11 @@ export default function Graficos({ datos }) {
 
       <Grafico titulo="Reservas por día" className="lg:col-span-2">
         <LineChart data={datos.porDia} margin={marco}>
-          <CartesianGrid stroke="#2a3d31" vertical={false} />
+          <CartesianGrid stroke="#2c5944" vertical={false} />
           <XAxis dataKey="fecha" {...eje} />
           <YAxis allowDecimals={false} {...eje} />
           <Tooltip {...globo} />
-          <Line dataKey="total" name="Reservas" stroke={ORO} strokeWidth={2} />
+          <Line dataKey="total" name="Reservas" stroke={LIMA} strokeWidth={2} />
         </LineChart>
       </Grafico>
     </div>

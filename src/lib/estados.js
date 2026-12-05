@@ -2,10 +2,10 @@ import { ahoraEnLima, aMinutos } from './fechas';
 
 // Estado de la cancha en este momento (colores del plano).
 export const ESTADOS_CANCHA = {
-  libre: { texto: 'Libre ahora', color: '#3ecf7c' },
-  reservada: { texto: 'Reservada', color: '#e5645c' },
-  cerrada: { texto: 'Cerrado ahora', color: '#8a918c' },
-  cargando: { texto: 'Consultando…', color: '#d6b36a' },
+  libre: { texto: 'Libre ahora', color: '#4ee08a' },
+  reservada: { texto: 'Reservada', color: '#ff7a6b' },
+  cerrada: { texto: 'Cerrado ahora', color: '#94a49a' },
+  cargando: { texto: 'Consultando…', color: '#c6f36b' },
 };
 
 export function estadoAhora(disponibilidad) {

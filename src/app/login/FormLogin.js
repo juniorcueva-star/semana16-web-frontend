@@ -44,7 +44,7 @@ export default function FormLogin({ destino, expirada }) {
         required
       />
       {error ? <Aviso>{error}</Aviso> : null}
-      <button type="submit" className="boton boton-oro w-full" disabled={enviando}>
+      <button type="submit" className="boton boton-lima w-full" disabled={enviando}>
         {enviando ? 'Ingresando…' : 'Ingresar'}
       </button>
     </form>
