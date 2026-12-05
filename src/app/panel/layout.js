@@ -1,7 +1,7 @@
 import ZonaPrivada from '@/components/ZonaPrivada';
 
 export const metadata = {
-  title: { default: 'Panel · La Cancha', template: '%s · La Cancha' },
+  title: { absolute: 'Panel · La Cancha', template: '%s · La Cancha' },
   robots: { index: false },
 };
 
