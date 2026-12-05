@@ -1,5 +1,4 @@
 import { redirect } from 'next/navigation';
-import Marquesina from '@/components/Marquesina';
 import MenuAlumno from '@/components/MenuAlumno';
 import { obtenerUsuario } from '@/lib/servidor';
 
@@ -20,7 +19,6 @@ export default async function LayoutAlumno({ children }) {
         <p className="text-niebla mb-3">Hola, {usuario.nombres}</p>
         {children}
       </main>
-      <Marquesina />
     </>
   );
 }

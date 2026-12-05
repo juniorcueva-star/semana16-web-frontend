@@ -18,7 +18,6 @@
 
   --animate-entra: entra 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   --animate-zoom: zoom 18s ease-in-out infinite alternate;
-  --animate-marquesina: marquesina 28s linear infinite;
   --animate-flota: flota 6s ease-in-out infinite;
   --animate-gira: gira 14s linear infinite;
   --animate-reflector: reflector 5s ease-in-out infinite;
@@ -32,11 +31,6 @@
   @keyframes zoom {
     to {
       transform: scale(1.12);
-    }
-  }
-  @keyframes marquesina {
-    to {
-      transform: translateX(-50%);
     }
   }
   @keyframes flota {

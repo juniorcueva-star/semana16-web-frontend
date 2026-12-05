@@ -2,7 +2,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Balon from '@/components/Balon';
 import Cabecera, { EnlaceMenu } from '@/components/Cabecera';
-import Marquesina from '@/components/Marquesina';
 import Pie from '@/components/Pie';
 import { EstadoAhora, LineaDelDia } from '@/components/RelojCancha';
 import Tablero from '@/components/Tablero';
@@ -139,10 +138,6 @@ export default function Inicio() {
 
           <Balon className="animate-flota absolute right-[8%] bottom-24 hidden size-24 drop-shadow-2xl lg:block" />
         </section>
-
-        <div className="relative z-10 -mt-6">
-          <Marquesina />
-        </div>
 
         <section id="canchas" className="mx-auto max-w-7xl scroll-mt-20 px-5 pt-20">
           <Titulo etiqueta="Nuestras canchas">Elige dónde juegas</Titulo>
