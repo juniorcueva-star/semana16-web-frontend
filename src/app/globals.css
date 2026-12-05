@@ -1,0 +1,120 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-noche: #070d0a;
+  --color-pino: #0d1a14;
+  --color-musgo: #14261d;
+  --color-linea: #2a3d31;
+  --color-marfil: #f2ede0;
+  --color-niebla: #a9b4a8;
+  --color-oro: #d6b36a;
+  --color-oro-claro: #ecd29a;
+  --color-libre: #3ecf7c;
+  --color-reservada: #e5645c;
+  --color-cerrado: #8a918c;
+}
+
+@theme inline {
+  --font-titulo: var(--fuente-titulo), serif;
+  --font-sans: var(--fuente-texto), sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-noche);
+    color: var(--color-marfil);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titulo);
+    font-weight: 400;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-oro);
+    outline-offset: 3px;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@layer components {
+  /* Todos los botones miden al menos 44px de alto para usarlos con el dedo. */
+  .boton {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 0 1.5rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .boton:disabled {
+    opacity: 0.5;
+  }
+  .boton-oro {
+    background: var(--color-oro);
+    color: var(--color-noche);
+  }
+  .boton-oro:hover:not(:disabled) {
+    background: var(--color-oro-claro);
+  }
+  .boton-linea {
+    border-color: color-mix(in srgb, var(--color-oro) 55%, transparent);
+    color: var(--color-marfil);
+  }
+  .boton-linea:hover:not(:disabled) {
+    border-color: var(--color-oro);
+    background: color-mix(in srgb, var(--color-oro) 12%, transparent);
+  }
+  .tarjeta {
+    border: 1px solid var(--color-linea);
+    border-radius: 1.25rem;
+    background: linear-gradient(160deg, var(--color-musgo), var(--color-pino) 65%);
+  }
+  .campo {
+    width: 100%;
+    min-height: 2.75rem;
+    border: 1px solid var(--color-linea);
+    border-radius: 0.75rem;
+    background: var(--color-noche);
+    padding: 0 0.9rem;
+    color: var(--color-marfil);
+    font-size: 1rem;
+  }
+  .campo:focus {
+    border-color: var(--color-oro);
+  }
+  .campo[aria-invalid='true'] {
+    border-color: var(--color-reservada);
+  }
+  .etiqueta {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-oro);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
