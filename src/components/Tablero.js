@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Aviso from './Aviso';
 import ListaCanchas from './ListaCanchas';
 import PanelHorarios from './PanelHorarios';
+import VistaPlano from './VistaPlano';
 import { hoyEnLima } from '@/lib/fechas';
 import { useCanchas, useHorarios } from '@/lib/useDisponibilidad';
 
@@ -21,6 +22,7 @@ export default function Tablero({ canchaInicial = null }) {
 
   function seleccionar(id) {
     setSeleccion(id);
+    if (!id) return;
     // En el celular el panel está debajo: se acerca a la vista.
     if (window.matchMedia('(max-width: 1023px)').matches) {
       setTimeout(() => panel.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
@@ -47,7 +49,8 @@ export default function Tablero({ canchaInicial = null }) {
 
   return (
     <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start">
-      <div className="space-y-4 lg:sticky lg:top-24">
+      <div className="space-y-4">
+        <VistaPlano canchas={canchas} seleccion={seleccion} onSeleccionar={seleccionar} />
         <ListaCanchas canchas={canchas} seleccion={seleccion} onSeleccionar={seleccionar} />
       </div>
 
