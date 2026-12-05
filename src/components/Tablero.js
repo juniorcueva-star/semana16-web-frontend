@@ -2,18 +2,22 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Aviso from './Aviso';
+import FormReserva from './FormReserva';
 import ListaCanchas from './ListaCanchas';
 import PanelHorarios from './PanelHorarios';
 import VistaPlano from './VistaPlano';
 import { hoyEnLima } from '@/lib/fechas';
 import { useCanchas, useHorarios } from '@/lib/useDisponibilidad';
 
-export default function Tablero({ canchaInicial = null }) {
+// personal: sesión de encargado o admin, permite reservar al tocar un horario libre.
+export default function Tablero({ canchaInicial = null, personal = false }) {
   const { datos: canchas, error, recargar } = useCanchas();
   const [seleccion, setSeleccion] = useState(canchaInicial);
   const [fecha, setFecha] = useState('');
   const panel = useRef(null);
   const horarios = useHorarios(seleccion, fecha);
+  const [bloque, setBloque] = useState(null);
+  const [exito, setExito] = useState(null);
 
   // La fecha se calcula en el navegador para no mezclarla con la del servidor.
   useEffect(() => setFecha(hoyEnLima()), []);
@@ -22,6 +26,7 @@ export default function Tablero({ canchaInicial = null }) {
 
   function seleccionar(id) {
     setSeleccion(id);
+    setExito(null);
     if (!id) return;
     // En el celular el panel está debajo: se acerca a la vista.
     if (window.matchMedia('(max-width: 1023px)').matches) {
@@ -55,12 +60,25 @@ export default function Tablero({ canchaInicial = null }) {
       </div>
 
       <div ref={panel} className="scroll-mt-24">
+        {exito ? (
+          <div className="mb-3">
+            <Aviso tipo="exito">{exito}</Aviso>
+          </div>
+        ) : null}
         {cancha ? (
           <PanelHorarios
             cancha={cancha}
             fecha={fecha}
             onFecha={setFecha}
             horarios={horarios}
+            onElegir={
+              personal
+                ? (elegido) => {
+                    setExito(null);
+                    setBloque(elegido);
+                  }
+                : undefined
+            }
           />
         ) : (
           <div className="tarjeta text-niebla p-6 text-sm">
@@ -69,6 +87,24 @@ export default function Tablero({ canchaInicial = null }) {
           </div>
         )}
       </div>
+
+      {bloque && cancha ? (
+        <FormReserva
+          cancha={cancha}
+          fecha={fecha}
+          bloque={bloque}
+          onCerrar={() => {
+            setBloque(null);
+            horarios.recargar();
+          }}
+          onGuardada={(mensaje) => {
+            setBloque(null);
+            setExito(mensaje);
+            horarios.recargar();
+            recargar();
+          }}
+        />
+      ) : null}
     </div>
   );
 }
