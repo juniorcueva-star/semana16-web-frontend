@@ -1,9 +1,61 @@
 # La Cancha - Frontend
 
-Web de reserva de canchas deportivas. Backend: [semana16-web-backend](https://github.com/juniorcueva-star/semana16-web-backend).
+Web para consultar y registrar reservas de 3 canchas (dos de grass y una de básquet), con plano 3D.
+Backend: [semana16-web-backend](https://github.com/juniorcueva-star/semana16-web-backend).
+
+**Tecnologías:** Next.js 16 (App Router), React 19, Tailwind CSS 4, three.js con
+@react-three/fiber y drei, y Recharts. Tipografías: Marcellus (títulos) y Jost (texto).
+
+## Instalación
+
+Requiere Node.js 22.12 o superior y el backend funcionando.
 
 ```bash
 npm install
 cp .env.example .env.local   # PowerShell: Copy-Item .env.example .env.local
 npm run dev
 ```
+
+| Variable | Descripción |
+|----------|-------------|
+| `API_URL` | URL del backend. Solo la usa el servidor de Next |
+| `NEXT_PUBLIC_SITE_URL` | URL pública de la web (sitemap y metadatos) |
+
+## Páginas
+
+| Ruta | Acceso | Contenido |
+|------|--------|-----------|
+| `/` | público | portada, plano 3D y horarios |
+| `/canchas/[id]` | público | horarios de una cancha |
+| `/login` | público | ingreso del personal |
+| `/panel` | encargado y admin | plano y formulario de reserva |
+| `/panel/reservas` | encargado y admin | cancelar y marcar devolución del balón |
+| `/admin` | admin | estadísticas, CSV, canchas y nuevos encargados |
+
+El público solo ve horas libres u ocupadas, nunca nombres ni DNI.
+
+## Cómo se comunica con el backend
+
+El navegador llama a `/api/...` de Next, y Next llama al backend. El token se guarda en una cookie
+`httpOnly`, así que JavaScript no puede leerlo. Los route handlers solo dejan pasar una lista fija
+de rutas y rechazan cambios enviados desde otro sitio. `src/proxy.js` bloquea `/panel` y `/admin`
+sin sesión, y cada sección confirma el rol en el servidor.
+
+## Plano 3D
+
+La distribución sale del plano oficial ([docs/plano.png](docs/plano.png)) y está en
+`src/lib/distribucion.js`: para mover una cancha se cambian los números de su caja.
+
+- Verde: libre ahora. Rojo: reservada. Gris: cerrado.
+- Al tocar una cancha se eleva y la cámara se acerca.
+- La disponibilidad se actualiza cada 30 segundos.
+- Si el equipo no soporta 3D, queda la lista de canchas.
+
+La imagen de portada (`public/portada.jpg`) se generó con IA (Flux 3.1 en Picsart).
+
+## Despliegue en Vercel
+
+1. En [Vercel](https://vercel.com): **Add New > Project** e importa este repositorio.
+2. Agrega `API_URL` (la URL de Render) y `NEXT_PUBLIC_SITE_URL` (la URL de Vercel).
+3. Despliega. Si la URL final cambia, actualiza `NEXT_PUBLIC_SITE_URL` y vuelve a desplegar.
+4. En Render, pon esa URL en `FRONTEND_URL`.
