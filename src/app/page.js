@@ -31,7 +31,7 @@ export default function Inicio() {
           <div className="from-noche/90 absolute inset-0 hidden bg-gradient-to-r to-transparent to-60% lg:block" />
 
           <div className="relative mx-auto w-full max-w-7xl px-5 pt-24 pb-16">
-            <p className="etiqueta">Fútbol 1 · Fútbol 2 · Básquet</p>
+            <p className="etiqueta">Grass A · Grass B · Básquet</p>
             <h1 className="mt-4 max-w-xl text-5xl leading-[1.05] sm:text-6xl lg:text-7xl">
               El partido empieza <span className="text-oro">aquí</span>
             </h1>
